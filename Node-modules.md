@@ -93,7 +93,6 @@ In the structure below, `db` would be a `componentKey` and its value is the `com
     }
   }
 }
-
 ```
 
 
@@ -108,7 +107,7 @@ container.create(component, function(){
   component.app.event('post-init-component', component);
   callback();
 });
-``
+```
 
 Containers should ultimately be manipulated at the component level, but above is an example of how the `component` module creates a container.
 
