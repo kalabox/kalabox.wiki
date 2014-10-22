@@ -41,6 +41,22 @@ This is going to take a while if you haven't pulled or built the images previous
 Note: You can always go back and run this script again if you would like to start-over, or re-build the core images. If you do this, you should remove all your existing apps first.
 
 
-# Confirm
+## Confirm
 
 Once complete, you should be able to run a `docker ps` and see a few containers running beginning with `kalabox_`.
+
+
+## Run an app
+
+```
+cd app_examples/d7-app
+kbox build
+kbox init
+kbox start
+```
+
+## Known issues
+
+DNS to http://d7-app.kbox is not resolving correctly for some reason.
+
+Run a `docker ps` and look for the http port that is mapped from port 80.  You can bypass that level of DNS and still load your app by going to http://localhost:<port>.
