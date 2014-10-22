@@ -127,7 +127,7 @@ Simple data objects defined in the `image` property of a component are passed in
 Similar to `container.js`, this module should be as exclusive to docker related functionality as possible.
 
 
-# Config
+## Config
 
 `lib/config.js` is for dynamic configuration or config related processing that needs to be done after `config.json` has loaded. For example, default docker hosts are defined based on platform, if the config values have not been defined already in `config.json`.
 
