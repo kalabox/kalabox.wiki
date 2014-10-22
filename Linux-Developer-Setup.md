@@ -36,6 +36,10 @@ cd bin
 ./setup_linux
 ```
 
+This is going to take a while if you haven't pulled or built the images previously.
+
+Note: You can always go back and run this script again if you would like to start-over, or re-build the core images. If you do this, you should remove all your existing apps first.
+
 
 # Confirm
 
