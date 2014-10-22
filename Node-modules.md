@@ -11,9 +11,9 @@ The role of the manager module is to:
 
 When 'manager' is loaded, does a few things:
 - Loads kalabox configs `manager.kconfig`
-- Exposes task array `manager.tasks` and a method for apps to register tasks. `manager.registerTask()`
-- Creates a plugins array for persistence. `manager.plugins`
 - Loads global plugins defined in `config.json`
+- Loads app level plugins when run in the context of an app.
+- Manages tasks registered by all plugins
 
 Apps (`lib/app.js`) depend on the manager for plugin management. The manager is available to an app object as `app.manager`.
 
