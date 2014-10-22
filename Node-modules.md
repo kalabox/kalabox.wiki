@@ -38,7 +38,7 @@ Functionality like start, stop, etc... are handled by the `app.manager`. This in
 ## Component
 
 ```
-var cmp = require('./component.js');
+var cmp = require('lib/component.js');
 var myComponent = new cmp.Component(app, componentKey, componentConfig);
 
 // Create the container for this component
@@ -95,3 +95,41 @@ In the structure below, `db` would be a `componentKey` and its value is the `com
 }
 
 ```
+
+
+## Container
+
+```
+var container = require('lib/container.js');
+
+// From component.js
+// Creates a container and emits an event
+container.create(component, function(){
+  component.app.event('post-init-component', component);
+  callback();
+});
+``
+
+Containers should ultimately be manipulated at the component level, but above is an example of how the `component` module creates a container.
+
+The code in this module should be as exclusive to docker related functionality as possible.
+
+
+## Image
+
+```
+var image = require('lib/image.js');
+image.pull({name:ubuntu});
+```
+
+Simple data objects defined in the `image` property of a component are passed into functions defined by the image module.
+
+Similar to `container.js`, this module should be as exclusive to docker related functionality as possible.
+
+
+# Config
+
+`lib/config.js` is for dynamic configuration or config related processing that needs to be done after `config.json` has loaded. For example, default docker hosts are defined based on platform, if the config values have not been defined already in `config.json`.
+
+
+
