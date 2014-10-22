@@ -15,8 +15,6 @@ When 'manager' is loaded, does a few things:
 - Loads app level plugins when run in the context of an app.
 - Manages tasks registered by all plugins
 
-Apps (`lib/app.js`) depend on the manager for plugin management. The manager is available to an app object as `app.manager`.
-
 
 ## App
 
@@ -32,7 +30,9 @@ var app = new App(manager, appPath);
 
 The app object is instantiated to build its data structures and so events can be emitted on the object.
 
-Functionality like start, stop, etc... are handled by the `app.manager`. This includes tasks and listeners defined in application level plugins.
+Functionality like start, stop, etc... are handled by a `manager`. This includes tasks and listeners defined in application level plugins.
+
+The manager is available to an app object as `app.manager`. The manager is also accessible to components since a `comopnent.app` reference to its parent app is set.
 
 
 ## Component
