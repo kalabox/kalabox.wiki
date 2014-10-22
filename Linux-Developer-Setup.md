@@ -1,6 +1,6 @@
 ## Install the latest Docker
 
-**Note:** If you are removing an old version of Docker first, there may be large files left in `/var/lib/docker`. You may want to restart after removing the old version, then delete those files. You may have a hard time deleting those files without a restart. **Be warned, this wipes all existing image and container data**
+**Note:** **If you are removing an old version of Docker first**, there may be large files left in `/var/lib/docker`. You may want to purge those files for some disk space. If you have a hard time deleting those files, then restart after you uninstall and try again. **Be warned, this wipes all existing image and container data**
 
 This has been tested on Ubuntu 14:04. Check the documentation for the latest docs and information for other versions. http://docs.docker.com/installation/ubuntulinux/#ubuntu-trusty-1404-lts-64-bit
 
