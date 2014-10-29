@@ -1,6 +1,6 @@
 A `profile` is a `.kalabox` directory at the root of a project which contains a `profile.json` file which defines the app, and any additional configuration, plugins, persistent data, or anything else the profile designer defines.
 
-The project itself is mounted to the `/src` path of each image, so the profile directory is accessible within the context of a container at the path `/src/.kalabox`.
+When a kalabox app is started, the base directory where `.kalabox` exists is mounted to the `/src` path of each container. That makes profile directory is accessible within the context of a container at `/src/.kalabox`.
 
 The `.kalabox/profile.json` file defines the app title, name, plugin dependencies, and components. Let's take a look at the example app for Drupal 7 defined below.
 
