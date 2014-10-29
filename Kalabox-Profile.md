@@ -45,7 +45,7 @@ The `profile.json` file defines the app title, name, plugin dependencies, and co
 
 **title:** The human readable application title.
 
-**name:** Lower case letters and hyphens are allowed as an application name.
+**name:** Lower case alphanumeric characters and hyphens are allowed as an application name.
 
 **plugins:** An object keyed by plugin path, with plugin configurations in each object. (if required)
 
