@@ -4,6 +4,30 @@ to resolve IP addresses by a structured name.
 SkyDock watches Docker events and auto-generates DNS records based
 on container names.
 
+## Naming format
+
+`<component>.<appname>.kbox`
+
+For the `db` component of the `d7-app`, the hostname would be:
+
+`db.d7-app.kbox`
+
+
+## Environment Variables
+
+Each container is launched with environment variables:
+```
+APPNAME
+APPDOMAIN
+```
+
+`APPDOMAIN` is: `<appname>.kbox`. In the examples here, it would be `d7-app.kbox`.
+
+Use this within your applications to programmatically set the hostname for a specific component.
+
+
+## SkyDNS/SkyDock Detail
+
 By default, SkyDock uses a format that doesn't work well with our needs,
 but fortunately there's a plugin system which allows us to modify the
 format.
