@@ -34,6 +34,7 @@ git clone https://github.com/kalabox/kalabox-app-examples.git
 {
   "appsRoot": "C:/Users/bspears/Desktop/kalabox-app-examples"
 }
+```
 3. Install and start app (using pressflow7 as our example here)
 ```
 kbox pressflow7 install
@@ -46,7 +47,7 @@ If all goes well you should see something (even possibly an apache or nginx erro
 
 ### node-fileinput 
 
-This is not currently supported on Win32. On npm install you may see this:
+This is not currently supported on Win32. On `npm install` you may see this:
 
 ```
 1670 error notsup Unsupported
