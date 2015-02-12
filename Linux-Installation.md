@@ -53,8 +53,7 @@ This is not yet supported in B2D so you need to do it manually. See above
 
 Some distro of linux manage this file so your DNS servers may get overridden from time to time.
 
-
-### Rough uninstall steps
+## Rough uninstall steps
 
 1. Visit 127.0.0.1:8080 and shutdown syncthing
 2. run `boot2docker --vm="Kalabox2"`
