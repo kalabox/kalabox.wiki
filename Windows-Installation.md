@@ -49,6 +49,7 @@ If all goes well you should see something (even possibly an apache or nginx erro
 This is not currently supported on Win32. On `npm install` you may see this.
 
 ```
+
 1670 error notsup Unsupported
 1670 error notsup Not compatible with your operating system or architecture: fileinput@0.2.0
 1670 error notsup Valid OS:    !win32
@@ -62,6 +63,7 @@ This is not currently supported on Win32. On `npm install` you may see this.
 1675 error npm -v 1.4.23
 1676 error code EBADPLATFORM
 1677 verbose exit [ 1, true ]
+
 ```
 
 For now you can swap this out in your package.json. This has already been done for you in v0.2.27+.
