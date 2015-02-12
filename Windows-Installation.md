@@ -1,7 +1,8 @@
 **THIS IS CURRENTLY VERY EXPERIMENTAL. HERE MIGHT BE MONSTERS. USE AT YOUR OWN RISK**
 
-This has only been tested on:
-1. Windows7 Professional SP1
+This has only been tested on.
+
+1. Windows 7 Professional SP1
 
 ## Installation:
 
