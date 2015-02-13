@@ -53,6 +53,10 @@ This is not yet supported in B2D so you need to do it manually. See above
 
 Some distro of linux manage this file so your DNS servers may get overridden from time to time.
 
+### Reinstalling
+
+If you are uninstalling and reinstalling it seems like you may need to restart your machine after uninstall otherwise the SSH agent gets all wonky. Probably is a programmatic way to solve this but for now this is the resolution. 
+
 ## Rough uninstall steps
 
 1. Visit 127.0.0.1:8080 and shutdown syncthing
