@@ -18,7 +18,7 @@ npm install
 
 # link kbox executable
 # USE FULL PATH TO bin
-ln -s /home/pirog/Desktop/kalabox/bin/kbox.js /home/pirog/npm/bin/kbox
+ln -s /home/pirog/Desktop/kalabox/bin/kbox.js /usr/local/bin/kbox
 ```
 5. Add 10.13.37.42 to your list of DNS servers. either using the GUI or resolv.conf
 6. Run `kbox provision`
