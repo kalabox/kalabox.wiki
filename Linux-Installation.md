@@ -20,7 +20,7 @@ npm install
 # USE FULL PATH TO bin
 ln -s /home/pirog/Desktop/kalabox/bin/kbox.js /usr/local/bin/kbox
 ```
-5. Add 10.13.37.42 to your list of DNS servers. either using the GUI or resolv.conf
+5. Add 10.13.37.42 to your list of DNS servers. either using the [GUI](http://askubuntu.com/questions/2321/what-is-the-proper-way-to-change-the-dns-ip) or resolv.conf
 6. Run `kbox provision`
 7. Add in some folder sharing
 ![screenshot from 2015-02-11 18 25 44](https://cloud.githubusercontent.com/assets/713424/6160709/9c2aa9a4-b21b-11e4-85c1-e2bf36ec6b8f.png)
