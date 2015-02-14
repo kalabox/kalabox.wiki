@@ -4,17 +4,6 @@ This has only been tested on.
 
 1. Windows 7 Professional SP1
 
-## Installation:
-
-1. Make sure you have installed NodeJS for Windows.
-2. Extract the latest Kalabox code in `C:\Users\bspears\Desktop\kalabox` and then open cmd.exe to run
-```
-cd C:\Users\bspears\Desktop\kalabox
-npm install
-node bin\kalabox.js provision
-```
-3. Add `10.13.37.42` as a DNS server.
-
 ## Install and run an app
 
 Open cmd.exe as an administrator to create a link to the kbox executable
@@ -76,7 +65,6 @@ For now you can swap this out in your package.json. This has already been done f
 ```
 
 Issue is tracked here: https://github.com/koenbollen/node-fileinput/issues/2. So far this doesnt `seem` to make an impact on things.
-
 
 ### Rough uninstall steps
 
