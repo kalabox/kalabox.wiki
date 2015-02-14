@@ -17,11 +17,11 @@ npm install
 ```
 4. Open up cmd.exe as an administrator and do the following.
 ```
-cd C:\Users\bspears\bin # may need to create this dir first
+cd C:\Users\bspears\AppData\Roaming\npm # may need to create this dir first
 mklink kbox C:\Users\bspears\Desktop\kalabox\bin\kbox.js
 ```
 5. Add 10.13.37.42/43 to the list of your DNS servers for your VBOX adapter. https://developers.google.com/speed/public-dns/docs/using
-6. Run `kbox provision`
+6. Run `node kbox provision`
 
 ## Install and run an app
 
