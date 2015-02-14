@@ -6,15 +6,18 @@ This has only been tested on.
 
 ## Installation:
 
-1. Make sure you have installed NodeJS for Windows, especially with the mysysgit package
-2. Extract the latest kalabox code in C:\Users\bspears\Desktop\kalabox and then open cmd.exe to run
+1. Make sure you have installed NodeJS for Windows.
+2. Extract the latest Kalabox code in `C:\Users\bspears\Desktop\kalabox` and then open cmd.exe to run
 ```
 cd C:\Users\bspears\Desktop\kalabox
 npm install
 node bin\kalabox.js provision
 ```
+3. Add `10.13.37.42` as a DNS server.
 
 ## Install and run an app
+
+**At this point you will probably want to switch over to the mysysgit bash instead of cmd.exe.**
 
 1. Grab your app code
 ``` 
@@ -71,6 +74,6 @@ Issue is tracked here: https://github.com/koenbollen/node-fileinput/issues/2. So
 1. Visit `127.0.0.1:8080` and shutdown syncthing
 2. run `boot2docker --vm="Kalabox2" destroy` in git-bash
 3. Remove `~/.kalabox`
-4. Uninstall boot2docker and VirtualBox (Optional)
+4. Uninstall boot2docker and VirtualBox and mysysgit (Optional)
 5. Remove `10.13.37.42` from your dns (Optional)
 6. `npm uninstall` kalabox and unlink kbox executable from path (Optional)
