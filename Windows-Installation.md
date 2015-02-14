@@ -17,7 +17,16 @@ node bin\kalabox.js provision
 
 ## Install and run an app
 
+Open cmd.exe as an administrator to create a link to the kbox executable
+
+```
+cd C:\Users\bspears\AppData\Roaming\npm # may need to create this dir first
+mklink kbox C:\Users\bspears\Desktop\kalabox\bin\kbox.js
+```
+
 **At this point you will probably want to switch over to the mysysgit bash instead of cmd.exe.**
+
+If you do you will want to create a symlink for your kbox.js
 
 1. Grab your app code
 ``` 
