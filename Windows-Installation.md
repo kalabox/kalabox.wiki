@@ -6,22 +6,13 @@ This has only been tested on.
 
 ## Installation:
 
-1. Make sure you have installed NodeJS for Windows, especially with the mysysgit package.
-2. Install Boot2docker for Windows v1.4.1+
-3. Open up a Git Bash terminal and do the following stuff
+1. Make sure you have installed NodeJS for Windows, especially with the mysysgit package
+2. Extract the latest kalabox code in C:\Users\bspears\Desktop\kalabox and then open cmd.exe to run
 ```
-cd ~/Desktop
-git clone git@github.com:kalabox/kalabox.git
-cd kalabox
+cd C:\Users\bspears\Desktop\kalabox
 npm install
+node bin\kalabox.js provision
 ```
-4. Open up cmd.exe as an administrator and do the following.
-```
-cd C:\Users\bspears\AppData\Roaming\npm # may need to create this dir first
-mklink kbox C:\Users\bspears\Desktop\kalabox\bin\kbox.js
-```
-5. Add 10.13.37.42/43 to the list of your DNS servers for your VBOX adapter. https://developers.google.com/speed/public-dns/docs/using
-6. Run `node kbox provision`
 
 ## Install and run an app
 
