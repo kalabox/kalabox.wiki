@@ -5,6 +5,9 @@ This has only been tested on.
 1. Ubuntu 14.04
 2. Ubuntu 12.04
 
+###DNS
+Add 10.13.37.42 to your list of DNS servers. either using the [GUI](http://askubuntu.com/questions/2321/what-is-the-proper-way-to-change-the-dns-ip) or resolv.conf
+
 ## Some known or potential issues
 
 ### resolv.conf
