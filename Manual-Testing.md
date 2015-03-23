@@ -22,15 +22,33 @@ cd kalabox-app-examples/drupal7
 kbox install
 ```
 
-If you already have cloned the repo you might want to make sure you have uninstalled all your apps and removed their node_modules folders.
+If you already have cloned the repo you might want to make sure you have uninstalled all your apps and removed their `node_modules` and `code` folders.
 
 2. Can i visit site in browser?
 
 ```
+kbox start
 curl drupal7.kbox
 ```
 
+should return "no input file specified."
+
 3. Can i sync a file?
+
+```
+cd /path/to/app
+cd code
+touch me
+boot2docker --vm="Kalabox2" vm
+docker exec -i -t kb_drupal7_web
+cd /data
+ls -lsa
+# should see file called me
+touch you
+exit
+ls -lsa 
+# should see file called you
+```
 
 ## Plugin Testing
 
