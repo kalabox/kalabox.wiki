@@ -3,6 +3,12 @@ This should be tested on OSX, Linux and Windows.
 ## Provisioning
 
 1. Does it work without error?
+```
+cd /kalabox/git/repo
+./scripts/uninstall-{win32|darwin|linux}.sh
+rm -rf node_modules
+kbox provision
+```
 
 ## App Installation
 
