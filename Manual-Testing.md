@@ -28,7 +28,10 @@ If you already have cloned the repo you might want to make sure you have uninsta
 
 ```
 kbox start
+# OSX
 curl drupal7.kbox
+# Debian
+# research required
 ```
 
 should return "no input file specified."
@@ -39,12 +42,13 @@ should return "no input file specified."
 cd /path/to/app
 cd code
 touch me
-boot2docker --vm="Kalabox2" vm
-docker exec -i -t kb_drupal7_web
+boot2docker --vm="Kalabox2" ssh
+docker exec -i -t kb_drupal7_appserver bash
 cd /data
 ls -lsa
 # should see file called me
 touch you
+exit
 exit
 ls -lsa 
 # should see file called you
