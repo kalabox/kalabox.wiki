@@ -14,7 +14,21 @@ kbox provision
 ## App Installation
 
 1. Does it work?
+
+```
+git clone https://github.com/kalabox/kalabox-app-examples.git
+cd kalabox-app-examples/drupal7
+kbox install
+```
+
+If you already have cloned the repo you might want to make sure you have uninstalled all your apps and removed their node_modules folders.
+
 2. Can i visit site in browser?
+
+```
+curl drupal7.kbox
+```
+
 3. Can i sync a file?
 
 ## Plugin Testing
