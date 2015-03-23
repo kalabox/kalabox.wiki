@@ -7,6 +7,7 @@ This should be tested on OSX, Linux and Windows.
 cd /kalabox/git/repo
 ./scripts/uninstall-{win32|darwin|linux}.sh
 rm -rf node_modules
+npm install
 kbox provision
 ```
 
