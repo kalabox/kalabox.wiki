@@ -5,6 +5,17 @@ Kalabox loosesly defines a `provider` as the underlying tech that is needed to r
 
 Generally `kbox up` and `kbox down` are used to activate the provider and get the engine into a position where it can begin to "do app things" ie install, start, stop and uninstall apps.
 
+By default this is the engine and services Kalabox uses:
+
+```json
+{
+    "engine": "kalabox-engine-docker",
+    "services": "kalabox-services-kalabox",
+}
+```
+
+You can override either of these settings in your global `kalabox.json` file. They should be the names of projects that exist on the npm registry.
+
 ### Engines
 
 Kalabox has an interface to support various engines. More details on that [here](http://api.kalabox.me/engine.html). Currently, Kalabox ships with a `docker` based implementation but you can write your own implementation and swap it out using the `engine` key in the global config file. See below.
