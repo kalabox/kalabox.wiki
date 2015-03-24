@@ -5,53 +5,50 @@ Kalabox also comes with a plugin system which allows for users to grab additiona
 
 Here are some of the fun things you can use in your plugins and some basic examples. Each plugin can register tasks, can grab some dependencies to use and can tap into various events. These are detailed below.
 
-### Dependencies
+### KBOX and APP objects
 
-Each plugin can tap into various registered dependencies for usage within the plugin. Here is a brief description of some of the currently available dependencies.
+Each plugin can use the KBOX object which contains various methods to access config, tasks, events, the container engine and other things. The APP object contains mostly the config for your app. Here is a brief description of the KBOX object. You can read more about it at api.kalabox.me.
 
 ```js
 // Usually either 'cli' or 'gui'
-deps.register('mode', kbox.core.mode.set('cli'));
-
-// A shell module to exec some commands
-deps.register('shell', shell);
+kbox.core.mode;
 
 // Events to hook into
-deps.register('events', kbox.core.events);
+kbox.core.events;
 
 // Arguments and options specified on the CLI
-deps.register('argv', argv);
+kbox.core.deps.lookup('argv');
 
 // To add/remove/inspect tasks
-deps.register('tasks', tasks);
+kbox.core.tasks;
 
 // The global Kalabox config
-var globalConfig = config.getGlobalConfig();
-deps.register('globalConfig', globalConfig);
-
-// An alias for the global Kalabox config
-deps.register('config', globalConfig);
+kbox.core.deps.lookup('globalConfig');
 
 // All the methods on the engine
-kbox.engine.init(globalConfig);
-deps.register('engine', kbox.engine);
+kbox.engine;
 
 // All the methods on the services
-kbox.services.init(globalConfig);
-deps.register('services', kbox.services);
+kbox.services;
 
-// The provider module being used
-deps.register('providerModule', engine.getProviderModule());
-
-// Host and port config for the engine
-deps.register('engineConfig', config)
 ```
 
-Example of a simple plugin using some dependencies.
+Example of a simple app plugin.
 
 ```js
 // Dependencies get put into the function signature
-module.exports = function(engine, events, tasks, services) {
+module.exports = function(kbox, app) {
+
+  // Super awesome plugin code
+
+};
+```
+
+Example of a simple global plugin.
+
+```js
+// Dependencies get put into the function signature
+module.exports = function(kbox) {
 
   // Super awesome plugin code
 
@@ -67,9 +64,9 @@ You can also register specific tasks that do specific things. Registering tasks 
 
 var installer = require('./installer.js');
 
-module.exports = function(tasks) {
+module.exports = function(kbox) {
 
-  tasks.registerTask('provision', function(done) {
+  kbox.core.tasks.registerTask('provision', function(done) {
     installer.run(done);
   });
 
@@ -83,6 +80,8 @@ One of the more powerful parts of plugins is the ability to hook into various ev
 ```js
 // App events
 // These events all get the app object
+
+var events = kbox.core.events;
 
 // Runs before an app is installed
 events.emit('pre-install', app, callback);
@@ -125,9 +124,9 @@ And a great events example that prints a Gilbert and Sullivan lyric to console a
 ```js
 'use strict';
 
-module.exports = function(events) {
+module.exports = function(kbox) {
 
-  events.on('post-start-component', function(component) {
+  kbox.core.events.on('post-start-component', function(component) {
     if (component.key === 'db') {
       console.log('A BRITISH TAR IS A SOARING SOUL!')
     }
