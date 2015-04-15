@@ -41,8 +41,9 @@ module.exports = function(kbox) {
 
 };
 ```
+### Examples
 
-### Tasks
+#### Tasks
 
 You can also register specific tasks that do specific things. Registering tasks is fairly straightforward. Here is how we define a task to provision Kalabox.
 
@@ -63,7 +64,7 @@ module.exports = function(kbox) {
 };
 ```
 
-### Events
+#### Events
 
 One of the more powerful parts of plugins is the ability to hook into various events that are emitted during the Kalabox runtime. Here is a list of some of the current events that you can hook into. We likely will add more in the future. Of course you can add your own events in your plugins as well :)
 
@@ -123,7 +124,7 @@ module.exports = function(kbox) {
 }
 ```
 
-### Provision steps
+#### Provision steps
 
 You can add steps to the provisioner pretty easily as well. This is how we install the core services during provision
 
@@ -151,3 +152,66 @@ module.exports = function(kbox) {
 }
 ```
 
+#### Task to list apps
+
+```js
+'use strict';
+
+var _ = require('lodash');
+
+module.exports = function(kbox) {
+  // Display list of apps.
+  kbox.tasks.add(function(task) {
+    task.path = ['apps'];
+    task.description = 'Display list of apps.';
+    task.func = function(done) {
+      kbox.app.list(function(err, apps) {
+        if (err) {
+          done(err);
+        } else {
+          var appNames = _.map(apps, function(app) {
+            return app.name;
+          });
+          appNames.sort();
+          _.forEach(appNames, function(appName) {
+            console.log(appName);
+          });
+          done();
+        }
+      });
+    };
+  });
+};
+```
+
+#### Task to stop app
+
+```js
+'use strict';
+
+module.exports = function(kbox) {
+
+  kbox.whenApp(function(app) {
+    kbox.tasks.add(function(task) {
+      task.path = [app.name, 'uninstall'];
+      task.description = 'Uninstall an installed kbox application';
+      task.func = function(done) {
+        kbox.app.uninstall(app, done);
+      };
+    });
+  });
+
+};
+
+```
+
+#### REAL LIFE code examples
+
+1. [Kalabox Docker Engine](https://github.com/kalabox/kalabox-engine-docker)
+2. [Kalabox Core](https://github.com/kalabox/kalabox/tree/master/plugins)
+3. [Kalabox Syncthing](https://github.com/kalabox/kalabox/tree/master/plugins)
+4. [Kalabox Services](https://github.com/kalabox/kalabox-services-kalabox)
+5. [Kalabox Drush](https://github.com/kalabox/kalabox-plugin-drush)
+6. [Kalabox DB Env](https://github.com/kalabox/kalabox-plugin-dbenv)
+7. [Kalabox Git](https://github.com/kalabox/kalabox-plugin-git)
+8. [Kalabox Rysnc](https://github.com/kalabox/kalabox-plugin-rsync)
