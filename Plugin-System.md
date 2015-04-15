@@ -1,9 +1,25 @@
 
 ## Plugins
 
-Kalabox also comes with a plugin system which allows for users to grab additional contrib functionality from npm or to write their own global or app specific plugins. Kalabox drinks its own plugin system to implement the CLI so you can check out the plugin folder for some examples.
+Kalabox also comes with a plugin system which allows for users to add additional contrib functionality from npm or to write their own global or app specific plugins. Kalabox drinks its own plugin system to implement the CLI so you can check out the plugin folder for some examples.
 
-Here are some of the fun things you can use in your plugins and some basic examples. Each plugin can register tasks, can grab some dependencies to use and can tap into various events. These are detailed below.
+While there is no programmatic distinction between plugins you can generally group plugins into one of three categories. 
+
+**[Pluggable backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends)**
+
+Custom backends to power the Kalabox container engine and core support services.
+
+**Tooling**
+
+Good examples of this would plugins to add things like Drush or Grunt to your app. 
+
+**Integrations**
+
+This would be integration with deployment targets or places you can pull sites from ie Pantheon, Azure, github, jenkins, etc.
+
+Here are some of the fun things you can use in your plugins and some basic examples. Each plugin has access to the [kbox](http://api.kalabox.me/) (documentation not complete) object which can allow you do stuff like this
+
+1. 
 
 ### KBOX and APP objects
 
