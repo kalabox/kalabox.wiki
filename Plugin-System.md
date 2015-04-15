@@ -5,62 +5,33 @@ Kalabox also comes with a plugin system which allows for users to add additional
 
 While there is no programmatic distinction between plugins you can generally group plugins into one of three categories. 
 
-### [Pluggable backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends)
+#### Pluggable backends
 
-Custom backends to power the Kalabox container engine and core support services.
+[Custom backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends) to power the Kalabox container engine and core support services.
 
-### Tooling
+#### Tooling
 
 Good examples of this would plugins to add things like Drush or Grunt to your app. 
 
-### Integrations
+#### Integrations
 
 This would be integration with deployment targets or places you can pull sites from ie Pantheon, Azure, github, jenkins, etc.
 
-Here are some of the fun things you can use in your plugins and some basic examples. Each plugin has access to the [kbox](http://api.kalabox.me/) (documentation not complete) object which can allow you do stuff like this
+### Kalabox object
 
-1. 
+Here are some of the fun things you can use in your plugins and some basic examples. Each plugin has access to the [kbox object](http://api.kalabox.me/) (documentation not complete) which can allow you do stuff like this
 
-### KBOX and APP objects
+1. Create new kbox commands (called tasks) and add additional functionality.
+2. Hook into the event system and modify the runtime
+3. Use the Kalabox engine to start/stop/create/destroy/inspect/etc containers.
+4. Add steps to `kbox provision`
+5. Manipulate your apps 
 
-Each plugin can use the KBOX object which contains various methods to access config, tasks, events, the container engine and other things. The APP object contains mostly the config for your app. Here is a brief description of the KBOX object. You can read more about it at api.kalabox.me.
-
-```js
-// Usually either 'cli' or 'gui'
-kbox.core.mode;
-
-// Events to hook into
-kbox.core.events;
-
-// Arguments and options specified on the CLI
-kbox.core.deps.lookup('argv');
-
-// To add/remove/inspect tasks
-kbox.core.tasks;
-
-// The global Kalabox config
-kbox.core.deps.lookup('globalConfig');
-
-// All the methods on the engine
-kbox.engine;
-
-// All the methods on the services
-kbox.services;
+### Anatomy of a plugin
 
 ```
 
 Example of a simple app plugin.
-
-```js
-// Dependencies get put into the function signature
-module.exports = function(kbox, app) {
-
-  // Super awesome plugin code
-
-};
-```
-
-Example of a simple global plugin.
 
 ```js
 // Dependencies get put into the function signature
@@ -78,12 +49,15 @@ You can also register specific tasks that do specific things. Registering tasks 
 ```js
 'use strict';
 
-var installer = require('./installer.js');
-
 module.exports = function(kbox) {
 
-  kbox.core.tasks.registerTask('provision', function(done) {
-    installer.run(done);
+  var util = require('./../util.js')(kbox);
+
+  // Provision task.
+  kbox.tasks.add(function(task) {
+    task.path = ['provision'];
+    task.description = 'Install or update kbox and it\'s dependencies.';
+    task.func = util.createFrameworkFunc(task, kbox.install);
   });
 
 };
@@ -91,12 +65,10 @@ module.exports = function(kbox) {
 
 ### Events
 
-One of the more powerful parts of plugins is the ability to hook into various events that are emitted during the Kalabox runtime. Here is a list of current events that you can hook into. We likely will add more in the future.
+One of the more powerful parts of plugins is the ability to hook into various events that are emitted during the Kalabox runtime. Here is a list of some of the current events that you can hook into. We likely will add more in the future. Of course you can add your own events in your plugins as well :)
 
 ```js
 // App events
-// These events all get the app object
-
 var events = kbox.core.events;
 
 // Runs before an app is installed
@@ -150,3 +122,32 @@ module.exports = function(kbox) {
 
 }
 ```
+
+### Provision steps
+
+You can add steps to the provisioner pretty easily as well. This is how we install the core services during provision
+
+```js
+module.exports = function(kbox) {
+
+  var provisioned = kbox.core.deps.lookup('globalConfig').provisioned;
+
+  var engineDep = (provisioned) ? 'engine-docker-prepared' : 'engine-up';
+  kbox.install.registerStep(function(step) {
+    step.name = 'services-kalabox-install';
+    step.deps = [engineDep];
+    step.description = 'Installing images for services...';
+    step.all = function(state, done) {
+      kbox.services.install(function(err) {
+        if (err) {
+          state.status = false;
+          done(err);
+        } else {
+          done();
+        }
+      });
+    };
+  });
+}
+```
+
