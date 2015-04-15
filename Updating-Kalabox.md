@@ -1,6 +1,6 @@
-1. [Automatic Updating](automatic-updating)
-2. [Manual Updating](manual-updating)
-3. [App Updating](app-updating)
+1. [Automatic Updating](#automatic-updating)
+2. [Manual Updating](#manual-updating)
+3. [App Updating](#app-updating)
 
 ### Automatic Updating
 
