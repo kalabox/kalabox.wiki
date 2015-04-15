@@ -29,8 +29,6 @@ Here are some of the fun things you can use in your plugins and some basic examp
 
 ### Anatomy of a plugin
 
-```
-
 Example of a simple app plugin.
 
 ```js
