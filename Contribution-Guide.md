@@ -1,37 +1,28 @@
 ## Developer Install
 
-Please make sure that you have installed [nodejs](http://nodejs.org/) first!
-
-### OSX / Linux
+Please make sure that you have installed [nodejs](http://nodejs.org/) first! You also might want to make sure you have git installed especially on Windows.
 
 ```bash
+# Get the code.
 cd ~
 git clone https://github.com/kalabox/kalabox.git
 cd kalabox
 npm install
 
-# link kbox executable.
-# NOTE: you may have to remove /usr/local/bin/kbox first!
+# Link kbox executable.
+# OSX/LINU
 ln -s `pwd`/bin/kbox.js /usr/local/bin/kbox
+# Windows
+mklink kbox "echo %cd%"\bin\kbox.js # You may need to do this part in a separate "Run as Administrator" cmd.exe
 
+# Provision the box
 kbox provision
 ```
 
-### Windows
+## Working on issues
 
-Extract the latest Kalabox code in `C:\Users\bspears\Desktop\kalabox` and then open cmd.exe **as an administrator** to run
+Kalabox issues for all projects should be reported over at https://github.com/kalabox/kalabox-issues/issues. 
 
-```bash
-cd C:\Users\bspears\Desktop\kalabox
-npm install
-node bin\kbox.js provision
+## Contributing 
 
-# link kbox executable
-cd C:\Users\bspears\AppData\Roaming\npm # may need to create this dir first
-mklink kbox C:\Users\bspears\Desktop\kalabox\bin\kbox.js
-
-```
-
-When the install is done you will probably want to open up a mysysgit bash shell to run your kalabox commands.
-
-Start by turning on kbox with `kbox up`
+We follow a [github flow model](https://guides.github.com/introduction/flow/). You might need to create a fork of the project first.
