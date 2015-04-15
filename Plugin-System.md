@@ -5,15 +5,15 @@ Kalabox also comes with a plugin system which allows for users to add additional
 
 While there is no programmatic distinction between plugins you can generally group plugins into one of three categories. 
 
-**[Pluggable backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends)**
+### [Pluggable backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends)
 
 Custom backends to power the Kalabox container engine and core support services.
 
-**Tooling**
+### Tooling
 
 Good examples of this would plugins to add things like Drush or Grunt to your app. 
 
-**Integrations**
+### Integrations
 
 This would be integration with deployment targets or places you can pull sites from ie Pantheon, Azure, github, jenkins, etc.
 
