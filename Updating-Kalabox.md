@@ -7,7 +7,7 @@
 If you've installed a post `0.6.0` version of Kalabox you can make use of our auto-updating functionality to make sure you have all the newest images and versions of dependencies. Doing this is pretty easy
 
 ```
-npm install kalabox -g # or git pull from master * npm install if you installed with git
+npm install kalabox -g # or git pull from master & npm install if you installed with git
 kbox provision
 ```
 
