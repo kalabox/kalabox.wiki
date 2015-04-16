@@ -1,27 +1,19 @@
-If you need more then the 20 GBs VM disk size, then do the following:
+If you need more then the default 20 GBs VM disk size, then you can pass in the `-d` or `--disksize` flag into `kbox provision`. You can only do this on the initial `kbox provision`.
+
+See `kbox provision -- -h`
 
 ```
-# On Windows you can use notepad.exe
-cd ~/.kalabox/.provider # this will be sysProviderRoot in kbox config
-vi profile
+Options:
+  -h, --help      Display help message.                                [boolean]
+  -v, --verbose   Use verbose output.                                  [boolean]
+  -t, --test      Display list of steps instead of running steps.      [boolean]
+  -d, --disksize  Change the default disk size, in MB units.            [string]
 ```
 
-Change the VM disk image size in MB (DiskSize = 20000) around line 33 to whatever you want.
+This is how you would increase your VM size to ~50GB
 
 ```
-boot2docker --vm="Kalabox2" destroy
-rm ~/.kalabox/provisioned # this will be sysConfRoot in kbox config
-```
-
-On Debian linux:
-```
-sudo nano /etc/resolvconf/resolv.conf.d/head && remove the kb2 namservers in that file
-sudo resolvconf -u
-```
-
-And finally:
-```
-kbox provision
+kbox provision -- -d=50000
 ```
 
 
