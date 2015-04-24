@@ -3,7 +3,7 @@
 
 Kalabox also comes with a plugin system which allows for users to add additional contrib functionality from npm or to write their own global or app specific plugins. Kalabox drinks its own plugin system to implement the CLI so you can check out the plugin folder for some examples.
 
-While there is no programmatic distinction between plugins you can generally group plugins into one of three categories. 
+While there is no programmatic distinction between plugins, you can generally group plugins into one of three categories. 
 
 #### Pluggable backends
 
@@ -11,7 +11,7 @@ While there is no programmatic distinction between plugins you can generally gro
 
 #### Tooling
 
-Good examples of this would plugins to add things like Drush or Grunt to your app. 
+Good examples of this would plugins to add things like [Drush](https://github.com/kalabox/kalabox-plugin-drush), [Git](https://github.com/kalabox/kalabox-plugin-git) or Grunt to your app. 
 
 #### Integrations
 
