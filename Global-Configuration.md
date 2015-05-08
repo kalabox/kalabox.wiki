@@ -1,0 +1,48 @@
+User's can override some global configuration by putting a file called `kalabox.json` in the sysConfRoot (defaults to `~/.kalabox/`). You can also override system-wide or package kalabox with a override `kalabox.json` by putting it into the source directory. Here is an example of the things you can override
+
+```json
+{
+  "appRegistry": "/Users/mpirog/.kalabox/appRegistry.json",
+  "apps": [
+    "kalabox-app-drupal@0.7.8",
+    "kalabox-app-backdrop@0.7.6"
+  ],
+  "appsRoot": "/Users/mpirog/kalabox/apps",
+  "codeDir": "code",
+  "configSources": [
+    "ENV_CONFIG",
+    "DEFAULT_GLOBAL_CONFIG"
+  ],
+  "domain": "kbox",
+  "downloadsRoot": "/Users/mpirog/.kalabox/downloads",
+  "engine": "kalabox-engine-docker@0.7.1",
+  "engineRepo": "kalabox",
+  "globalPluginRoot": "/Users/mpirog/kalabox/plugins",
+  "globalPlugins": [
+    "kalabox-core",
+    "kalabox-syncthing",
+    "kalabox-app-drupal",
+    "kalabox-app-backdrop"
+  ],
+  "home": "/Users/mpirog",
+  "kalaboxRoot": "/Users/mpirog/kalabox",
+  "kboxRoot": "/Users/mpirog/kalabox",
+  "logLevel": "debug",
+  "logLevelConsole": "info",
+  "logRoot": "/Users/mpirog/.kalabox/logs",
+  "os": {
+    "type": "Darwin",
+    "platform": "darwin",
+    "release": "14.3.0",
+    "arch": "x64"
+  },
+  "profile": "standard",
+  "provisioned": true,
+  "services": "kalabox-services-kalabox@0.7.3",
+  "sharing": true,
+  "srcRoot": "/Users/mpirog/Desktop/kalabox",
+  "sysConfRoot": "/Users/mpirog/.kalabox",
+  "sysProviderRoot": "/Users/mpirog/.kalabox/.provider",
+  "version": "0.7.0"
+}
+```
