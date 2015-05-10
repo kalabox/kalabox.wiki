@@ -20,10 +20,26 @@ Enter your GIT name / email
 cd my-app
 ```
 
-### D6
-### D7
-### D8
-
 ## Importing your Drupal site or app into Kalabox
+
+Eventually we will have easy commands so the robots do this for you but until now you can follow the manual import method:
+
+### Import your code **(required)**
+
+The easiest way to do this is with the git plugin but you can also directly extract an archive into your `code` directory.
+
+#### Git
+
+```
+cd my-app
+kbox git clone https://your.git.path/repo.git ./
+```
+
+If you are adding a large amount of code you might want to check on the status of syncthing over at `10.13.37.42:60008`
+
+#### Ye Olde Tyme DL
+
+1. Download an archive of [drupal](https://www.drupal.org/project/drupal) or your site 
+2. Extract the contents of the archive into `my-app/code`.
 
 ## Using the git, rsync and drush plugins
