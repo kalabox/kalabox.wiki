@@ -4,7 +4,7 @@ At their core pluggable backends are just a special kind of Kalabox plugin. That
 
 ### Engines, providers and services! OH MY!
 
-Kalabox loosesly defines a `provider` as the underlying tech that is needed to run your `engine` where engine is loosely defined as something that handles container orhcestration. `Services` are defined as the set of additional containers that are needed to run apps. More on this later.
+Kalabox loosesly defines a `provider` as the underlying tech that is needed to run your `engine` where engine is loosely defined as something that handles container orchestration. `Services` are defined as the set of additional containers that are needed to run apps. More on this later.
 
 Generally `kbox up` and `kbox down` are used to activate the provider and get the engine into a position where it can begin to "do app things" ie install, start, stop and uninstall apps.
 
@@ -12,8 +12,8 @@ By default this is the engine and services Kalabox uses:
 
 ```json
 {
-    "engine": "kalabox-engine-docker@0.6.7",
-    "services": "kalabox-services-kalabox@0.6.7",
+    "engine": "kalabox-engine-docker@0.7.1",
+    "services": "kalabox-services-kalabox@0.7.3",
 }
 ```
 
