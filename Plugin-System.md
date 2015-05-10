@@ -220,7 +220,7 @@ module.exports = function(kbox) {
 
 ```
 
-#### REAL LIFE code examples
+#### IRL code examples
 
 1. [Kalabox Docker Engine](https://github.com/kalabox/kalabox-engine-docker)
 2. [Kalabox Core](https://github.com/kalabox/kalabox/tree/master/plugins)
