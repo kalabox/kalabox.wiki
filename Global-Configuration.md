@@ -1,4 +1,16 @@
-User's can override some global configuration by putting a file called `kalabox.json` in the sysConfRoot (defaults to `~/.kalabox/`). You can also override system-wide or package kalabox with a override `kalabox.json` by putting it into the source directory. Here is an example of the things you can override
+User's can override some global configuration by putting a file called `kalabox.json` in the sysConfRoot (defaults to `~/.kalabox/`). You can also override system-wide or package kalabox with a override `kalabox.json` by putting it into the source directory. 
+
+This is primarily useful for:
+
+1. Using a vanity domain suffix like `*.bob`
+2. Turning syncthing sharing off
+3. Telling Kalamuna to use your [custom backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends) or [apps](https://github.com/kalabox/kalabox/wiki/Creating-custom-apps). 
+4. Using custom external plugins
+5. Changing the default location of various things.
+
+**OVERRIDE WITH CAUTION**
+
+Here is an example of the things you can override
 
 ```json
 {
