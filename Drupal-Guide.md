@@ -42,4 +42,54 @@ If you are adding a large amount of code you might want to check on the status o
 1. Download an archive of [drupal](https://www.drupal.org/project/drupal) or your site 
 2. Extract the contents of the archive into `my-app/code`.
 
-## Using the git, rsync and drush plugins
+## Getting to your Database
+
+This app will start with a database called `kalabox` and user `kalabox` with no password.
+
+If you are importing a site and want to directly access the database you will need to find the outside port to use. You can do this by running `kbox containers`.
+
+```json
+{
+  "id": "f6d4cf60f1bbd8623806b9d15ef646d4812cab6331e0015e5e034d858b02f307",
+  "name": "kb_drupal_db",
+  "app": "drupal",
+  "ports": [
+    "3306/tcp=>32785"
+  ],
+  "running": true
+}
+{
+  "id": "7c8abbd6721af984e1f2bd71d212516406f77bf3f2e1481b0420235bb78614f3",
+  "name": "kb_drupal_appserver",
+  "app": "drupal",
+  "ports": [
+    "443/tcp=>32783",
+    "80/tcp=>32784"
+  ],
+  "running": true
+}
+```
+
+With this you can access your database from the outside with
+
+```
+host: drupal.kbox
+user: kalabox
+password:
+database: kalabox
+port: 32785
+```
+
+You can import the DB via the CLI like this (when you have a local copy of said DB as well):
+Make sure that you run kbox containers prior to this to get the port number as they change.
+
+```
+mysql -u kalabox -h example.kbox -P 32785 kalabox < ~/path/to/db.sql
+```
+
+If you are importing an especially large DB you may want to consider doing something like this
+instead
+
+```
+gunzip < ~/path/to/db.sql | mysql -u kalabox -h example.kbox -P 32785 kalabox
+```
