@@ -1,4 +1,4 @@
-If you have installed a pre-0.6.0 version of Kalabox you might want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox is an option for these scripts.
+If you have installed a pre-0.6.0 version of Kalabox you might want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox **is always optional** for these scripts.
 
 You will want to navigate to your source root. If you have done the developer install of Kalabox this will be the directory you did your `git clone`. If you did the normal install or do not know where your source root is you can run `kbox config` and your source root can be found in the aptly named `srcRoot` config key.
 
@@ -14,11 +14,12 @@ Go into the directory above and then run one of the following based on your OS.
 ```
 # Windows using cmd.exe
 scripts\uninstall-win32.bat
+# You will need to manually install VB and possibly reboot your machine.
 
 # OSX using Terminal/iTerm/equivalent
 ./scripts/uninstall-darwin.sh
 
-# Linux
+# Linux using Terminal or equivalent
 ./scripts/uninstall-linux.sh
 ```
 
@@ -42,4 +43,4 @@ WHAT YOU WANT TO DO?
 
 ```
 
-Choose option 1. You will be given another option later on in the uninstaller to uninstall VirtualBox (on Windows you will need to uninstall VB manually using Control Panel). This step is 100% optional.
+Choose option 1. You will be given another option later on in the uninstaller to uninstall VirtualBox (on Windows you will need to uninstall VB manually using Control Panel). **This step is 100% optional.**
