@@ -93,3 +93,68 @@ instead
 ```
 gunzip < ~/path/to/db.sql | mysql -u kalabox -h example.kbox -P 32785 kalabox
 ```
+
+_You could also use your favorite mysql client like SQLPro._
+
+### Import your files (optional)
+
+The easiest way to do this right now is with the `rsync` plugin. Here is how you would get files from Pantheon.
+
+```
+# Download Drupal files directory from pantheon
+export ENV=dev
+# Usually dev, test, or live
+export SITE=[YOUR SITE UUID]
+# Site UUID from dashboard URL: https://dashboard.pantheon.io/sites/<UUID>
+
+# To Download
+cd my-app
+kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' $ENV.$SITE@appserver.$ENV.$SITE.drush.in:files/ files
+```
+
+### FIN!
+
+Now visit `http://drupal.kbox` in your browser. To add or edit code to your project you should now have a directory at called `code` inside of your app directory. 
+
+## Drupal plugins
+
+Drupal ships with five basic plugins.
+
+1. [DB Environment](https://github.com/kalabox/kalabox-plugin-dbenv)
+2. [Git](https://github.com/kalabox/kalabox-plugin-git)
+3. [Drush](https://github.com/kalabox/kalabox-plugin-drush)
+4. [Rsync](https://github.com/kalabox/kalabox-plugin-rsync)
+5. [php](https://github.com/kalabox/kalabox-plugin-php)
+
+Please read about each to see the fun config options they have!
+
+## Debugging
+
+xdebug is set up on your php appserver. Here is an example SublimeText 2 config.
+You may need to launch it in the browser the first time.
+
+```json
+{
+  "folders":
+  [
+    {
+      "path": "/local/path/to/my/code"
+    }
+  ],
+  "settings":
+  {
+    "xdebug":
+    {
+      "max_children": 32,
+      "max_depth": 16,
+      "pretty_output": true,
+      "path_mapping":
+      {
+        "/code/": "/local/path/to/my/code/"
+      },
+      "port": 9000,
+      "url": "http://mysite.kbox/"
+    }
+  }
+}
+```
