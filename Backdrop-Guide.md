@@ -4,9 +4,9 @@ By default Kalabox can create Backdrop CMS apps. They are relatively optimized f
 
 Our default BD app has some nice config for APC, xdebug and other tools of that ilk. It also ships with git, drush, rsync and some environmental plugins so you can:
 
-1. Run drush, git and rsync commands (with ssh key forwarding) right on your app. 
-2. Specify your BACKDROP_SETTINGS environmental variable
-3. Specify the php version you want your app to use.
+* Run drush, git and rsync commands (with ssh key forwarding) right on your app. 
+* Specify your BACKDROP_SETTINGS environmental variable
+* Specify the php version you want your app to use.
 
 ## Creating a Backdrop app
 
