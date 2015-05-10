@@ -25,48 +25,19 @@ If this doesn't work your best bet is to probably do an [uninstall](https://gith
 
 ### App Updating
 
-Eventually there will be a `kbox update` command to run inside your app directories to get them all up to date. Until then you need to do a manual update the dance of which goes down like this.
-
-1. Update your `package.json` to reflect the new minor version of kbox you are using. If you are upgrading your app from kbox `0.5.0` to kbox `0.6.0` you will want change this:
-
-```json
-{
-  "name": "kalabox-app-drupal7",
-  "version": "0.0.0",
-  "description": "A simple Drupal7 app",
-  "license": "MIT License",
-  "dependencies": {
-    "kalabox-plugin-dbenv": "~0.5.0",
-    "kalabox-plugin-drush": "~0.5.0",
-    "kalabox-plugin-git": "~0.5.0",
-    "kalabox-plugin-rsync": "~0.5.0"
-  }
-}
-```
-
-into this:
-
-```json
-{
-  "name": "kalabox-app-drupal7",
-  "version": "0.0.0",
-  "description": "A simple Drupal7 app",
-  "license": "MIT License",
-  "dependencies": {
-    "kalabox-plugin-dbenv": "~0.6.0",
-    "kalabox-plugin-drush": "~0.6.0",
-    "kalabox-plugin-git": "~0.6.0",
-    "kalabox-plugin-rsync": "~0.6.0"
-  }
-}
-```
-
-And then do the actual update:
+You can do a fair amount of updating with the `kbox update` command. 
 
 ```
 cd /my/app/dir
-rm -rf node_modules
-npm install
+kbox update
 ```
 
-This will only update your node deps and plugins for now. You will have to manually grab any new containers.
+During the update process you will want to say yes to rebuilding your app.  
+
+#### Caveats
+
+1. Please note that updating a pre-0.7.0 app maybe result in losing your database so **please do a backup first**.
+2. If you are upgrading minor versions of Kalabox core you may want to consider bumping your plugin versions to match as well ie moving `"kalabox-plugin-dbenv": "~0.5.0"` to `"kalabox-plugin-dbenv": "~0.6.0"` in your package.json.
+3. You may also need to make sure your `kalabox.json` options are up to date. For example if you are upgrading your phpappserver container you may want to make sure you are not specifying an outdated version of php in your config.
+
+
