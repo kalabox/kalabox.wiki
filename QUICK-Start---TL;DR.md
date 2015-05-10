@@ -30,7 +30,7 @@ $ kbox containers # grab the port number ie "3306/tcp=>32788"
 $ mysql -u kalabox -h pantheon.kbox -P 32788 kalabox < ~/kalabox/backup.sql
 ```
 
-_you can add this files via kbox rsync, like this_
+_you can add the files via kbox rsync, like this_
 
 ```
 kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' dev.bc01dee7-000c@codeserver.dev.000xx.drush.in:2222:files/ sites/default/files/
