@@ -1,4 +1,4 @@
-User's can override some global configuration by putting a file called `kalabox.json` in the sysConfRoot (defaults to `~/.kalabox/`). You can also override system-wide or package kalabox with a override `kalabox.json` by putting it into the source directory. 
+Users can override some global configuration by putting a file called `kalabox.json` in the sysConfRoot (defaults to `~/.kalabox/`). You can also override system-wide or package kalabox with a override `kalabox.json` by putting it into the source directory. 
 
 This is primarily useful for:
 
