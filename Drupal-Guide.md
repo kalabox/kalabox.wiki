@@ -130,8 +130,7 @@ Please read about each to see the fun config options they have!
 
 ## Debugging
 
-xdebug is set up on your php appserver. Here is an example SublimeText 2 config.
-You may need to launch it in the browser the first time.
+xdebug is set up on your php appserver. Here is an example SublimeText 2 config (similar settings have been tested on Codebug, Eclipse, and other debugging tools). Note that you may need to launch it in the browser the first time using XDEBUG_SESSION_START=1 as a query parameter (ex: http://my-app.kbox/some-page?XDEBUG_SESSION_START=1).
 
 ```json
 {
