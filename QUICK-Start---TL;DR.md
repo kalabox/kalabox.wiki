@@ -28,7 +28,7 @@ $ kbox create drupal -- -is
 ```
 
 ```
-$ cd <yoursitename>
+$ cd yoursitename
 ```
 
 ### Step 1A
