@@ -1,13 +1,20 @@
 # TL;DR
 
-This is how you install kalabox, create an app & sync it up with a D7 site hosted on Pantheon.  This will pretty much work with any host that has a git repo.
-
 _Quick note: people are sometimes having weird issues happening (node perm issues, app dir not being created, etc), run this first: [NPM Doctor](https://github.com/mattgrill/NPM-Doctor) and it should alleviate all sadness._
+
+This is how you install kalabox, create an app & sync it up with a D7 site hosted on Pantheon.  This will pretty much work with any host that has a git repo.
 
 ```
 $ npm install kalabox -g
 $ kbox provision
 $ cd ~/kalabox/apps
+```
+-if you need to add settings, like $conf variables, see BELOW after this run-
+```
+$ kbox create drupal
+```
+If not is good then run:
+```
 $ kbox create drupal -- -is
 
 ## Set options ##
@@ -23,6 +30,8 @@ _Go to pantheon make a backup of your site / export the DB, Dload the DB backup,
 ```
 $ cd <yoursitename>
 ```
+
+Open up the kalabox.json in your 
 
 _this is the git clone command from the dev instance, I replaced the long string obviously._
 
