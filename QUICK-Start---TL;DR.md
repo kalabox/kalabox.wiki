@@ -14,7 +14,7 @@ _if you need to add settings, like $conf variables that normally go in settings.
 ```
 $ kbox create drupal
 ```
-If not if standard install is good then run:
+If standard install is good, then run:
 ```
 $ kbox create drupal -- -is
 
