@@ -4,12 +4,13 @@ _Quick note: people are sometimes having weird issues happening (node perm issue
 
 This is how you install kalabox, create an app & sync it up with a D7 site hosted on Pantheon.  This will pretty much work with any host that has a git repo.
 
+### Step 1
 ```
 $ npm install kalabox -g
 $ kbox provision
 $ cd ~/kalabox/apps
 ```
--if you need to add settings, like $conf variables, see BELOW after this run-
+_if you need to add settings, like $conf variables that normally go in settings.php, see BELOW after this run_
 ```
 $ kbox create drupal
 ```
@@ -26,23 +27,64 @@ $ kbox create drupal -- -is
 ? Git email? your@mom.com
 ```
 
-_Go to pantheon make a backup of your site / export the DB, Dload the DB backup, extract it into~/kalabox_
 ```
 $ cd <yoursitename>
 ```
 
-Open up the kalabox.json in your 
+### Step 1A
+#### If you need to add $conf variables and only ran kbox create drupal, if you did not, then skip down to Step 2
+
+Open up the kalabox.json in your app folder.  Replace this
+
+```
+    "kalabox-plugin-dbenv": {
+      "settings": {
+        "conf": {
+          "pressflow_smart_start": 1,
+        }
+      }
+    },
+```
+
+WITH (these are my standard settings I use on most sites)
+
+```
+    "kalabox-plugin-dbenv": {
+      "settings": {
+        "conf": {
+          "pressflow_smart_start": 1,
+          "file_temporary_path":"/tmp",
+          "file_public_path":"sites/default/files",
+          "file_private_path":"sites/default/files/private",
+          "reroute_email_enable":1,
+          "cache":0,
+          "preprocess_css":0,
+          "preprocess_js":0,
+          "fetcher_environment":"local"
+        }
+      }
+    },
+```
+
+### Step 2
+_Go to pantheon make a backup of your site / export the DB, Dload the DB backup, extract it into~/kalabox_
 
 _this is the git clone command from the dev instance, I replaced the long string obviously._
 
 ```
 $ kbox git clone ssh://codeserver.dev.bc01dee7-000c@codeserver.dev.000xx.drush.in:2222/~/repository.git ./ 
+```
+
+### Step 3
+
+```
 $ kbox containers # grab the port number ie "3306/tcp=>32788"
 $ mysql -u kalabox -h <yoursitename>.kbox -P 32788 kalabox < ~/kalabox/backup.sql
 ```
 
 _you can add the files via kbox rsync, like this_
 
+### Step 4
 ```
 kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' dev.bc01dee7-000c@codeserver.dev.000xx.drush.in:2222:files/ sites/default/files/
 ```
