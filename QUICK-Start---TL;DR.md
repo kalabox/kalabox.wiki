@@ -32,7 +32,8 @@ $ cd <yoursitename>
 ```
 
 ### Step 1A
-#### If you need to add $conf variables and only ran kbox create drupal, if you did not, then skip down to Step 2
+**** This step is if you need to add $conf variables and only ran kbox create drupal above.
+**** If you ran kbox drupal -- -is, then skip down to Step 2.
 
 Open up the kalabox.json in your app folder.  Replace this
 
