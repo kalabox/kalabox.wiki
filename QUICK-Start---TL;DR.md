@@ -11,7 +11,7 @@ $ cd ~/kalabox/apps
 $ kbox create drupal -- -is
 
 ## Set options ##
-? What will this app be called: pantheon
+? What will this app be called: <yoursitename>
 ? What major version of drupal: 7
 ? Php version? 5.4.40
 ? Major Drush version? 6
@@ -21,7 +21,7 @@ $ kbox create drupal -- -is
 
 _Go to pantheon make a backup of your site / export the DB, Dload the DB backup, extract it into~/kalabox_
 ```
-$ cd pantheon
+$ cd <yoursitename>
 ```
 
 _this is the git clone command from the dev instance, I replaced the long string obviously._
@@ -29,7 +29,7 @@ _this is the git clone command from the dev instance, I replaced the long string
 ```
 $ kbox git clone ssh://codeserver.dev.bc01dee7-000c@codeserver.dev.000xx.drush.in:2222/~/repository.git ./ 
 $ kbox containers # grab the port number ie "3306/tcp=>32788"
-$ mysql -u kalabox -h pantheon.kbox -P 32788 kalabox < ~/kalabox/backup.sql
+$ mysql -u kalabox -h <yoursitename>.kbox -P 32788 kalabox < ~/kalabox/backup.sql
 ```
 
 _you can add the files via kbox rsync, like this_
@@ -38,6 +38,6 @@ _you can add the files via kbox rsync, like this_
 kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' dev.bc01dee7-000c@codeserver.dev.000xx.drush.in:2222:files/ sites/default/files/
 ```
 
-go to pantheon.kbox in your browser.
+go to <yoursitename>.kbox in your browser.
 
 #FIN
