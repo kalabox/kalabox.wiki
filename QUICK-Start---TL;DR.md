@@ -10,11 +10,11 @@ $ npm install kalabox -g
 $ kbox provision
 $ cd ~/kalabox/apps
 ```
-_if you need to add settings, like $conf variables that normally go in settings.php, see BELOW after this run_
+_if you need to add settings, like $conf variables that normally go in settings.php, see Step 1A after this one_
 ```
 $ kbox create drupal
 ```
-If not is good then run:
+If not if standard install is good then run:
 ```
 $ kbox create drupal -- -is
 
@@ -64,6 +64,11 @@ WITH (these are my standard settings I use on most sites)
         }
       }
     },
+```
+
+Then run in your app folder:
+```
+$ kbox install && kbox start
 ```
 
 ### Step 2
