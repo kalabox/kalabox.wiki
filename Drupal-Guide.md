@@ -114,7 +114,18 @@ kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' $ENV.$SITE@appse
 
 ### FIN!
 
-Now visit `http://drupal.kbox` in your browser. To add or edit code to your project you should now have a directory at called `code` inside of your app directory. 
+Now visit `http://drupal.kbox` in your browser. To add or edit code to your project you should now have a directory at called `code` inside of your app directory.
+
+### Day-to-day Usage
+#### Starting it Up
+To start up your site, go to the site folder and run the following commands:
+```
+kbox up
+kbox start
+```
+
+#### Restarting
+If you get a fatal error regarding "Warning: PDO::__construct(): php_network_getaddresses", try "kbox restart" 
 
 ## Drupal plugins
 
