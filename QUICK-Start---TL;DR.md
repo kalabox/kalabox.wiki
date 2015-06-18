@@ -98,4 +98,13 @@ kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' dev.bc01dee7-000
 
 go to yoursitename.kbox in your browser.
 
+### Everyday Tips
+To start up your site, go to the site folder and run the following commands:
+```
+kbox up
+kbox start
+```
+
+If you get a fatal error regarding "Warning: PDO::__construct(): php_network_getaddresses", try "kbox restart"
+
 #FIN
