@@ -93,7 +93,7 @@ _you can add the files via kbox rsync, like this_
 
 ### Step 4
 ```
-kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' dev.bc01dee7-000c@codeserver.dev.000xx.drush.in:files/ sites/default/files/
+kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' ENV.SITEID@appserver.ENV.SITEID.drush.in:files/ sites/default/files/
 ```
 
 go to yoursitename.kbox in your browser.
