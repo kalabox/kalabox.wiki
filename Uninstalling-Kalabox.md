@@ -14,7 +14,7 @@ Go into the directory above and then run one of the following based on your OS.
 ```
 # Windows using cmd.exe
 scripts\uninstall-win32.bat
-# You will need to manually install VB and possibly reboot your machine.
+# You will need to manually uninstall VB and possibly reboot your machine.
 
 # OSX using Terminal/iTerm/equivalent
 ./scripts/uninstall-darwin.sh
