@@ -109,6 +109,9 @@ export SITE=[YOUR SITE UUID]
 
 # To Download
 cd my-app
+# Drupal 6/7
+kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' $ENV.$SITE@appserver.$ENV.$SITE.drush.in:files/ sites/default/files
+# Drupal 8
 kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' $ENV.$SITE@appserver.$ENV.$SITE.drush.in:files/ files
 ```
 
