@@ -100,23 +100,21 @@ _You could also use your favorite mysql client like SQLPro._
 If you are not using pressflow (Pantheon), set up settings.php in sites/default.
 For the databases array, use something like this, after checking kbox containers to make sure you have the correct internal port number:
 
-...
-$databases = array (
-  'default' => 
-  array (
-    'default' => 
-    array (
-      'database' => 'kalabox',
-      'username' => 'kalabox',
-      'password' => '',
-      'host' => 'APPNAME.kbox',
-      'port' => '3306',
-      'driver' => 'mysql',
-      'prefix' => '',
-    ),
-  ),
-);
-...
+    $databases = array (
+       'default' => 
+       array (
+        'default' => 
+         array (
+          'database' => 'kalabox',
+          'username' => 'kalabox',
+          'password' => '',
+          'host' => 'APPNAME.kbox',
+          'port' => '3306',
+          'driver' => 'mysql',
+          'prefix' => '',
+        ),
+      ),
+    );
 
 ### Import your files (optional)
 
