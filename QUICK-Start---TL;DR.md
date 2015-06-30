@@ -89,9 +89,10 @@ $ kbox containers # grab the port number ie "3306/tcp=>32788"
 $ mysql -u kalabox -h yoursitename.kbox -P 32788 kalabox < ~/kalabox/backup.sql
 ```
 
+### Step 4
+
 _you can add the files via kbox rsync, like this_
 
-### Step 4
 ```
 # Drupal 6/7
 kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' ENV.SITEID@appserver.ENV.SITEID.drush.in:files/ sites/default/files/
