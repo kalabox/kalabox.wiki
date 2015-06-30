@@ -97,8 +97,8 @@ gunzip < ~/path/to/db.sql | mysql -u kalabox -h example.kbox -P 32785 kalabox
 _You could also use your favorite mysql client like SQLPro._
 
 
-If you are not using pressflow (Pantheon), set up settings.php in sites/default.
-For the databases array, use something like this, after checking kbox containers to make sure you have the correct internal port number:
+If you are not using pressflow (Pantheon), create settings.php in sites/default.
+For the databases array, use something like this, after running kbox containers to make sure you have the correct internal port number. Change APPNAME to the name of your Drupal app.
 
     $databases = array (
        'default' => 
