@@ -127,7 +127,28 @@ kbox start
 #### Restarting
 If you get a fatal error regarding "Warning: PDO::__construct(): php_network_getaddresses", try "kbox restart" 
 
+#### Uninstalling your app
+
+From inside your app directory
+```
+# Removes all containers except data container and code directory
+kbox uninstall
+
+# Removes everything
+kbox uninstall -- --purge 
+```
+
+From elsewhere
+```
+# Removes all containers except data container and code directory
+kbox appname uninstall
+
+# Removes everything
+kbox appname uninstall -- --purge 
+```
+
 ## Drupal plugins
+
 
 Drupal ships with five basic plugins.
 
