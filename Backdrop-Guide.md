@@ -112,6 +112,37 @@ kbox rsync -rlvz --size-only --ipv4 --progress -e 'ssh -p 2222' $ENV.$SITE@appse
 
 Now visit `http://backdrop.kbox` in your browser. To add or edit code to your project you should now have a directory at called `code` inside of your app directory. 
 
+
+### Day-to-day Usage
+#### Starting it Up
+To start up your site, go to the site folder and run the following commands:
+```
+kbox up
+kbox start
+```
+
+#### Restarting
+If you get a fatal error regarding "Warning: PDO::__construct(): php_network_getaddresses", try "kbox restart" 
+
+#### Uninstalling your app
+
+From inside your app directory
+```
+# Removes all containers except data container and code directory
+kbox uninstall
+
+# Removes everything
+kbox uninstall -- --purge 
+```
+
+From elsewhere
+```
+# Removes all containers except data container and code directory
+kbox appname uninstall
+
+# Removes everything
+kbox appname uninstall -- --purge 
+```
 ## Backdrop plugins
 
 Backdrop ships with five basic plugins.
