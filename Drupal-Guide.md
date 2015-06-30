@@ -96,6 +96,27 @@ gunzip < ~/path/to/db.sql | mysql -u kalabox -h example.kbox -P 32785 kalabox
 
 _You could also use your favorite mysql client like SQLPro._
 
+
+If you are not using pressflow (Pantheon), set up settings.php in sites/default.
+For the $databases array:
+...
+$databases = array (
+  'default' => 
+  array (
+    'default' => 
+    array (
+      'database' => 'kalabox',
+      'username' => 'kalabox',
+      'password' => '',
+      'host' => 'slx-2.kbox',
+      'port' => '3306',
+      'driver' => 'mysql',
+      'prefix' => '',
+    ),
+  ),
+);
+...
+
 ### Import your files (optional)
 
 The easiest way to do this right now is with the `rsync` plugin. Here is how you would get files from Pantheon.
