@@ -1,4 +1,4 @@
-### "Sshing" into the Kalabox VM and specific containers
+### "ssh-ing" into the Kalabox VM and specific containers
 
 To SSH into the Kalabox VM you can currently do something like this
 
