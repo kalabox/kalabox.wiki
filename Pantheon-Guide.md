@@ -89,7 +89,7 @@ https://pantheon.io/docs/articles/sites/redis-as-a-caching-backend/
 
 The TL;DR for Drupal 7 here is
 
-1. Install the [redis module}(http://drupal.org/project/redis).
+1. Install the [redis module](http://drupal.org/project/redis).
 2. Use this code snippet in settings.php
 
 ```php
