@@ -2,11 +2,9 @@
 
 _Quick note: people are sometimes having weird issues happening (node perm issues, app dir not being created, etc), run this first: [NPM Doctor](https://github.com/mattgrill/NPM-Doctor) and it should alleviate all sadness._
 
-This is how you install kalabox, create an app & sync it up with a D7 site hosted on Pantheon.  This will pretty much work with any host that has a git repo.
+[## Pantheon App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#pantheon-app)
 
-[Pantheon App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#pantheon-app)
-
-[Drupal App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#drupal-app)
+[## Drupal App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#drupal-app)
 
 ## Pantheon App
 
