@@ -15,6 +15,15 @@ $ npm install kalabox -g
 $ kbox provision
 $ cd ~/kalabox/apps
 $ kbox create pantheon
+? Pantheon dashboard email: trill@tronic.com
+? Pantheon dashboard password: **********
+? What do you want to do? Pull a pre-existing site from Pantheon
+? Which site? winning
+? Which environment? dev
+? What will you call this monster you have created: winning
+? Php version? 5.3.29
+? Git username? Your Mom
+? Git email? your@mom.com
 ```
 From here you can chose a preexisting site, make a new one, etc.  
 **Make sure the preexisting site has a dev backup!**
