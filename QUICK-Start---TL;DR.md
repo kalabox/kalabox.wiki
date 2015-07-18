@@ -1,9 +1,11 @@
 # TL;DR
 
+### [Pantheon App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#pantheon-app)
+### [Drupal App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#drupal-app-1)
+
 _Quick note: people are sometimes having weird issues happening (node perm issues, app dir not being created, etc), run this first: [NPM Doctor](https://github.com/mattgrill/NPM-Doctor) and it should alleviate all sadness._
 
-## [Pantheon App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#pantheon-app)
-## [Drupal App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#drupal-app)
+#
 
 ## Pantheon App
 
@@ -19,7 +21,7 @@ From here you can chose a preexisting site, make a new one, etc.
 ```
 $ kbox start
 ```
-
+#
 ## Drupal App
 
 ### Step 1
