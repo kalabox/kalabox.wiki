@@ -7,6 +7,20 @@ This is how you install kalabox, create an app & sync it up with a D7 site hoste
 Pantheon App
 [Drupal App](https://github.com/kalabox/kalabox/wiki/QUICK-Start---TL;DR#drupal-app)
 
+## Pantheon App
+
+### Step 1
+```
+$ npm install kalabox -g
+$ kbox provision
+$ cd ~/kalabox/apps
+$ kbox create pantheon
+```
+From here you can chose a preexisting site, make a new one, etc.  
+**Make sure the preexisting site has a dev backup!**
+```
+$ kbox start
+```
 
 ## Drupal App
 
