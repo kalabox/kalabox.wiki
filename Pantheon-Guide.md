@@ -87,6 +87,26 @@ Apache Solr comes in each local Pantheon environment. You can use it the exact s
 Just follow the same instructions from Pantheon to get redis to work locally.
 https://pantheon.io/docs/articles/sites/redis-as-a-caching-backend/
 
+The TL;DR for Drupal 7 here is
+
+1. Install the [redis module}(http://drupal.org/project/redis).
+2. Use this code snippet in settings.php
+
+```php
+// All Pantheon Environments.
+if (defined('PANTHEON_ENVIRONMENT')) {
+  // Use Redis for caching.
+  $conf['redis_client_interface'] = 'PhpRedis';
+  $conf['cache_backends'][] = 'sites/all/modules/redis/redis.autoload.inc';
+  $conf['cache_default_class'] = 'Redis_Cache';
+  $conf['cache_prefix'] = array('default' => 'pantheon-redis');
+  // Do not use Redis for cache_form (no performance difference).
+  $conf['cache_class_cache_form'] = 'DrupalDatabaseCache';
+  // Use Redis for Drupal locks (semaphore).
+  $conf['lock_inc'] = 'sites/all/modules/redis/redis.lock.inc';
+}
+```
+
 ## Xdebug
 
 xdebug is set up on your php appserver. Here is an example SublimeText 2 config (similar settings have been tested on Codebug, Eclipse, and other debugging tools). Note that you may need to launch it in the browser the first time using XDEBUG_SESSION_START=1 as a query parameter (ex: http://my-app.kbox/some-page?XDEBUG_SESSION_START=1). If breakpoints aren't working in your debugger, try inserting xdebug_break() in your code.
