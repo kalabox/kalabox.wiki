@@ -1,6 +1,6 @@
 ## Overview 
 
-By default Kalabox can pull apps from and push apps to Pantheon... but this is much more than basic push/pull integration. Kalabox will build out a local Pantheon environment for each app. This means solr, redis, ssl and terminus all work just like they do on Pantheon. You can also use drush, wp-cli, ssl and more toggle php version. YAY!
+By default Kalabox can pull apps from and push apps to Pantheon... but this is much more than basic push/pull integration. Kalabox will build out a local Pantheon environment for each app. This means `solr`, `redis`, `ssl` and `terminus` all work just like they do on Pantheon. You can also use `drush`, `wp-cli`, `ssl` and toggle `php` version. YAY!
 
 ## Creating and starting a Pantheon app
 
@@ -47,13 +47,45 @@ Commands:
 
 ## Pulling from Pantheon
 
+You can refresh your local code and even your database and files by running `kbox pull` from inside of your Pantheon app. This will pull from the environment you specify during `kbox create`. 
+
+```
+kbox pull -- -h
+Options:
+  -h, --help     Display help message.                                 [boolean]
+  -v, --verbose  Use verbose output.                                   [boolean]
+  --database     Import latest database backup.                        [boolean]
+  --files        Import latest files.                                  [boolean]
+```
+
 ## Pushing to Pantheon
+
+You can easily push up code and even your database and files by running `kbox push`. This will push to the environment you specified during `kbox create`.
+
+```bash
+kbox push -- -h
+Options:
+  -h, --help     Display help message.                                 [boolean]
+  -v, --verbose  Use verbose output.                                   [boolean]
+  --message      Tell us about your change                              [string]
+  --database     Push local database up.                               [boolean]
+  --files        Push local files up.                                  [boolean]
+```
 
 ## SSL
 
+You can use `https` by just typing in `https://myapp.kbox` in your browser. We self-sign the certs so you will need to allow this in your browser.
+
 ## SOLR
 
+Apache Solr comes in each local Pantheon environment. You can use it the exact same way as you do on Pantheon. Here are the docs https://pantheon.io/docs/articles/sites/apache-solr/
+
+**Currently you will need to use [this patch](https://github.com/pantheon-systems/drops-7/pull/64) to get this to work out of the box. This will be rolled into the `pantheon_apachesolr` module on the next Drupal release.**
+
 ## Redis
+
+Just follow the same instructions from Pantheon to get redis to work locally.
+https://pantheon.io/docs/articles/sites/redis-as-a-caching-backend/
 
 ## Xdebug
 
@@ -84,3 +116,24 @@ xdebug is set up on your php appserver. Here is an example SublimeText 2 config 
   }
 }
 ```
+
+## Current limitations
+
+This app is still somewhat experimental and a number of improvements are coming. The biggest things still being worked out are
+
+1. Better support for Wordpress, Drupal 8 and Backdrop
+2. Emulation of pantheon's binding info (for things like the CiviCRM starter kit)
+3. Importing new sites into Pantheon from start states.
+
+## Other Resources
+
+* [API docs](http://api.kalabox.me/)
+* [Test coverage reports](http://coverage.kalabox.me/)
+* [Kalabox CI dash](http://ci.kalabox.me/)
+* [Mountain climbing advice](https://www.youtube.com/watch?v=tkBVDh7my9Q)
+* [Boot2Docker](https://github.com/boot2docker/boot2docker)
+* [Syncthing](https://github.com/syncthing/syncthing)
+* [Docker](https://github.com/docker/docker)
+
+-------------------------------------------------------------------------------------
+(C) 2015 Kalamuna and friends
