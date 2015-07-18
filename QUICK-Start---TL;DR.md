@@ -5,6 +5,8 @@
 
 _Quick note: people are sometimes having weird issues happening (node perm issues, app dir not being created, etc), run this first: [NPM Doctor](https://github.com/mattgrill/NPM-Doctor) and it should alleviate all sadness._
 
+_Another Note: You only need to install Kalabox and provision the first time_
+
 #
 
 ## Pantheon App
