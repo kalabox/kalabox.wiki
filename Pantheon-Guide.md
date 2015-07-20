@@ -80,7 +80,7 @@ You can use `https` by just typing in `https://myapp.kbox` in your browser. We s
 
 Apache Solr comes in each local Pantheon environment. You can use it the exact same way as you do on Pantheon. Reference the [Pantheon docs](https://pantheon.io/docs/articles/sites/apache-solr/) for more information.
 
-**Currently you will need to use [this patch](https://github.com/pantheon-systems/drops-7/pull/64) to get this to work out of the box. To apply this patch, simply replace the contents of your modules/pantheon/pantheon_apachesolr/pantheon_apachesolr.module file with [this file](https://github.com/kalabox/drops-7/blob/schema-post-box/modules/pantheon/pantheon_apachesolr/pantheon_apachesolr.module). This will be rolled into the `pantheon_apachesolr` module on the next Drupal release.**
+**Currently you will need to use [this patch](https://github.com/pantheon-systems/drops-7/pull/64) to get this to work out of the box. To apply this patch, simply replace the contents of your modules/pantheon/pantheon_apachesolr/pantheon_apachesolr.module file with [this file](https://raw.githubusercontent.com/kalabox/drops-7/schema-post-box/modules/pantheon/pantheon_apachesolr/pantheon_apachesolr.module). This will be rolled into the `pantheon_apachesolr` module on the next Drupal release.**
 
 ## Redis
 
