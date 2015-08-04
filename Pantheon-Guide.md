@@ -24,7 +24,7 @@ kbox start # Site is available at http(s)://greenbiz.kbox
 
 ## Tools and working with your code
 
-You can run various Pantheon-helpful took like terminus.
+You can run various Pantheon-helpful tools like terminus.
 
 ```bash
 Usage: kbox <command> [-- <options>]
