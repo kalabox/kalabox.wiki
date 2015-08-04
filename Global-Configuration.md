@@ -4,7 +4,7 @@ This is primarily useful for:
 
 1. Using a vanity domain suffix like `*.bob`
 2. Turning syncthing sharing off
-3. Telling Kalamuna to use your [custom backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends) or [apps](https://github.com/kalabox/kalabox/wiki/Creating-custom-apps). 
+3. Telling Kalabox to use your [custom backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends) or [apps](https://github.com/kalabox/kalabox/wiki/Creating-custom-apps). 
 4. Using custom external plugins
 5. Changing the default location of various things.
 
