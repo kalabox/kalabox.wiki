@@ -16,4 +16,4 @@ Note down the IP.  You can also enable bi-directional clipboard sharing in Virua
 4. Open the hosts file in notepad, and add an entry for your app:
 `IP_OF_KALABOX  your-app-name.kbox`
 5. Save hosts file
-6. Close notepad, open your-app-name.kbox Internet Explorer and try to [have a nice day!](https://www.youtube.com/watch?v=uCg2BoKiuOM)!
+6. Close notepad, open your-app-name.kbox Internet Explorer and [have a nice day!](https://www.youtube.com/watch?v=uCg2BoKiuOM)!
