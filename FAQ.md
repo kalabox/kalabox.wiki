@@ -1,3 +1,12 @@
+### How do I use my own Git instead of "kbox git"?
+
+1. In your "/code" folder edit ".stignore" and remove ".git".
+
+2. In your main app folder edit "kalabox.json" and remove ".git" from the list in "shareIgnores" (make sure you get rid of the comma after "files" or you'll get a node error on trying any kbox commands).
+
+3. Run "kbox restart"
+
+
 ### "ssh-ing" into the Kalabox VM and specific containers
 
 To SSH into the Kalabox VM you can currently do something like this
