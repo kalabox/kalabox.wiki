@@ -8,7 +8,7 @@
 
 4. It may take a few minutes for your code to sync from the virtual environment to your host machine, but once you can run "git status", you should be in business.
 
-Some people see a bunch of uncommitted modified files upon running "git status" for the first time. Simply run "git reset --hard" to get rid of those files.
+Some people see a bunch of uncommitted modified files upon running "git status" for the first time. Simply run "git reset --hard" to resolve the issue, although if you've already done work and haven't committed it yet, be careful!
 
 
 ### "ssh-ing" into the Kalabox VM and specific containers
