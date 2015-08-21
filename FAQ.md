@@ -13,14 +13,14 @@ Some people see a bunch of uncommitted modified files upon running "git status" 
 
 ### "ssh-ing" into the Kalabox VM and specific containers
 
-To SSH into the Kalabox VM you can currently do something like this
+To SSH into the Kalabox VM you can currently do so with the following commands
 
 ```
 kbox up
 boot2docker --vm="Kalabox2" ssh
 ```
 
-If you want to "SSH" or more accurately attach to a specific service/container you can do this.
+If then you want to "SSH" or more accurately attach to a specific service/container you can follow up with:
 ```
 # List all my containers
 docker ps --all
