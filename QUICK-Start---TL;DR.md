@@ -29,7 +29,10 @@ $ kbox create pantheon
 ```
 From here you can chose a preexisting site, make a new one, etc.  
 **Make sure the preexisting site has a dev backup!**
+
+To run the site, cd into your app directory
 ```
+$ cd ~/kalabox/apps/siteName
 $ kbox start
 ```
 #
