@@ -27,7 +27,9 @@ When a new minor or major version (aka 0.X.0 or X.0.0) is released a new branch 
 
 ## Setting devMode on
 
-You will likely want to turn devMode on. This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
+You will likely want to turn devMode on. This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. It will also provide some additional helper commands so you can easily see logs or terminal into running containers.
+
+To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
 
 ```json
 {
