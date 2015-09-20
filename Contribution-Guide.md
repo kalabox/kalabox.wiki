@@ -15,8 +15,8 @@ ln -s `pwd`/bin/kbox.js /usr/local/bin/kbox
 # Windows
 mklink kbox "echo %cd%"\bin\kbox.js # You may need to do this part in a separate "Run as Administrator" cmd.exe
 
-# Provision the box
-kbox provision
+# List your commands
+kbox 
 ```
 
 ## Branching and development strategy
