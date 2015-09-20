@@ -25,6 +25,16 @@ kbox
 
 When a new minor or major version (aka 0.X.0 or X.0.0) is released a new branch will be created for that release and that branch will be considered the current, recommended and stable release. Subsequently, that branch will only take bug fixes and `master` will take both bug fixes and new features. Bug fixes should be rolled against master first if applicable and then backported to the stable release if needed/decided upon.
 
+## Setting devMode on
+
+You will likely want to turn devMode on. This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
+
+```json
+{
+"devMode": true
+}
+```
+
 ## Working on issues
 
 Kalabox issues for all projects should be reported over at https://github.com/kalabox/kalabox-issues/issues. Feature development happens in the `master` branch. Bug fixes for current or previous versions generally happen in master first and are then backported to the current or previous version as required. 
