@@ -1,8 +1,9 @@
 If you have installed a pre-0.10.0 version of Kalabox you might want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox **is always optional** for these scripts.
 
-You will want to navigate to your source root. If you have done the developer install of Kalabox this will be the directory you did your `git clone`. If you did the normal install or do not know where your source root is you can run `kbox config` and your source root can be found in the aptly named `srcRoot` config key.
+**If you installed one of the binaries you will want to visit the [releases page](https://github.com/kalabox/kalabox/releases) to grab the appropriate script.**
 
-If you installed one of the binaries you will want to pull the uninstall script directly from our github page.
+If you installed with npm or in developer mode you will want to navigate to your source root. If you have done the developer install of Kalabox this will be the directory in which you did your `git clone`. If you did the npm install or do not know where your source root is you can run `kbox config` and your source root can be found in the aptly named `srcRoot` config key.
+
 
 On OSX this would look like
 
