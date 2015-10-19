@@ -1,3 +1,5 @@
+This guide is for people interested **contributing code** to Kalabox. If you want to help test Kalabox, please refer to the [Circle of Trust Testing Guide](https://github.com/kalabox/kalabox/wiki/Circle-of-Trust-Testing-Guide) for more info. DO NOT USE THIS GUIDE.
+
 ## Developer Install with NPM
 
 Please make sure that you have installed [nodejs](http://nodejs.org/) first and that it has the [correct permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions). If you get `EACCESS` errors on `npm install` then schedule an appointment with the [Doc](https://github.com/mattgrill/NPM-Doctor).
