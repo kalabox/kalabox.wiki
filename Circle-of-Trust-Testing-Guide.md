@@ -6,11 +6,11 @@ If you are currently a Circle of Trust member or are interested in becoming one,
 
 ## 1: Install the Kalabox Binary
 
-Make sure you are using the Kalabox binary; this is now the default method for using Kalabox, so if you have an older installation that uses NPM, you should consult the [installation guide](https://github.com/kalabox/kalabox#installation) to use the binary.
+Make sure you are using the Kalabox binary; this is now the default method for using Kalabox, so if you have an older installation that uses NPM, you should consult the [installation guide](https://github.com/kalabox/kalabox/wiki/Normal-Installation) to use the binary.
 
-## 2: Clear, Replicable Issues are Golden!
+## 2: Clear, Replicable Issues are Solid Gold!
 
-All issues should be reported on Github.
+All issues should be reported on the [main kalabox issue queue].(https://github.com/kalabox/kalabox/issues/new).
 
 A good issue should include...
 
