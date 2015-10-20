@@ -1,3 +1,38 @@
+## Customizing your containers
+
+Kalabox lets you build apps from local dockerfiles with use of the `--build-local` flag. This means that you can take advantage of all the dockerfile magic to add additional packages, vars or scripts. You can also change some pre-existing settings. Here is an example of adding some packages to the pantheon appserver.
+
+### Example: Adding in a text editor 
+
+Inside of your pantheon app you will see `dockerfiles/pantheon-appserver/Dockerfile`. Wipe reset our `FROM` instruction so we can get a clean start state. The below `Dockerfile` will inherit from our original pantheon appserver as a starting point. This is generally a good way to go but you can put whatever you want in here. 
+
+```
+# docker build -t kalabox/pantheon-appserver:mytag .
+
+FROM kalabox/pantheon-appserver:v0.10.0
+
+```
+
+Now we can add in some basic instructions to get our preferred text editor
+
+```
+# docker build -t kalabox/pantheon-appserver:mytag .
+
+FROM kalabox/pantheon-appserver:v0.10.0
+
+RUN apt-get -y install vim
+
+```
+
+Bounce over to your app directory
+
+```
+cd /path/to/my/app
+kbox rebuild -- --build-local
+```
+
+Your appserver will now have `vim` installed in it!
+
 ## Updating your app config
 
 Most Kalabox apps worth their salt will make use of shared config so users can change basic settings of common services without having to rebuild their entire app with `kbox rebuild`.
