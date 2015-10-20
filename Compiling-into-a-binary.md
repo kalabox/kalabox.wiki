@@ -13,7 +13,7 @@ git clone https://github.com/kalabox/kalabox.git
 git checkout v0.10 # or whatever branch you want to compile, for master set devMode=true
 rm -rf node_modules
 npm install --production
-jx package bin/kbox.js bin/kbox --add "*.js,*.json,*.cmd,*.vbs" --slim "*.spec*,*test/*" -native
+jx package bin/kbox.js bin/kbox --add "*.js,*.json,*.cmd,*.vbs" --slim "*.spec*,*test/*,.git/*" -native
 
 # Your binary now lives in bin/kbox (bin/kbox.exe on DOZE)
 bin/kbox
