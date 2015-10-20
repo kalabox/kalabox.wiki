@@ -1,4 +1,6 @@
-Most kalabox apps worth their salt will make use of shared config so users can change basic settings of common services without having to rebuild their entire app with `kbox rebuild`.
+## Updating your app config
+
+Most Kalabox apps worth their salt will make use of shared config so users can change basic settings of common services without having to rebuild their entire app with `kbox rebuild`.
 
 In most apps you will see a `config` folder in the root of the app. This allows you to easily change the settings of your services. 
 
