@@ -14,44 +14,46 @@ Here is an example of the things you can override
 
 ```json
 {
-  "appRegistry": "/home/pirog/.kalabox/appRegistry.json",
+  "appRegistry": "/Users/mpirog/.kalabox/appRegistry.json",
   "apps": [
-    "kalabox-app-pantheon@0.10.1"
+    "kalabox-app-pantheon@0.10.6"
   ],
-  "appsRoot": "/home/pirog/kalabox/apps",
+  "appsRoot": "/Users/mpirog/kalabox/apps",
   "codeDir": "code",
   "configSources": [
+    "/Users/mpirog/.kalabox/kalabox.json",
     "DEFAULT_GLOBAL_CONFIG",
     "ENV_CONFIG"
   ],
-  "devMode": false,
+  "devMode": true,
   "domain": "kbox",
-  "downloadsRoot": "/home/pirog/.kalabox/downloads",
-  "engine": "kalabox-engine-docker@0.10.2",
+  "downloadsRoot": "/Users/mpirog/.kalabox/downloads",
+  "engine": "kalabox-engine-docker@0.10.5",
   "engineRepo": "kalabox",
-  "globalPluginRoot": "/home/pirog/kalabox/plugins",
+  "globalPluginRoot": "/Users/mpirog/kalabox/plugins",
   "globalPlugins": [
     "kalabox-core",
     "kalabox-dev",
     "kalabox-syncthing",
     "kalabox-app-pantheon"
   ],
-  "home": "/home/pirog",
-  "kalaboxRoot": "/home/pirog/kalabox",
-  "kboxRoot": "/home/pirog/kalabox",
+  "home": "/Users/mpirog",
+  "isBinary": false,
+  "kalaboxRoot": "/Users/mpirog/kalabox",
+  "kboxRoot": "/Users/mpirog/kalabox",
   "logLevel": "debug",
   "logLevelConsole": "info",
-  "logRoot": "/home/pirog/.kalabox/logs",
+  "logRoot": "/Users/mpirog/.kalabox/logs",
   "needsUpdates": false,
   "os": {
-    "type": "Linux",
-    "platform": "linux",
-    "release": "3.13.0-49-generic",
+    "type": "Darwin",
+    "platform": "darwin",
+    "release": "15.0.0",
     "arch": "x64"
   },
   "profile": "standard",
-  "provisioned": true,
-  "services": "kalabox-services-kalabox@0.10.2",
+  "provisioned": false,
+  "services": "kalabox-services-kalabox@0.10.4",
   "shareIgnores": [
     "*.7z",
     "*.bz2",
@@ -74,13 +76,13 @@ Here is an example of the things you can override
     "ehthumbs.db"
   ],
   "sharing": true,
-  "srcRoot": "/usr/local/bin",
+  "srcRoot": "/Users/mpirog/Desktop/work/kalabox",
   "stats": {
     "report": true,
     "url": "http://stats.kalabox.biz"
   },
-  "sysConfRoot": "/home/pirog/.kalabox",
-  "sysProviderRoot": "/home/pirog/.kalabox/.provider",
-  "version": "0.10.0"
+  "sysConfRoot": "/Users/mpirog/.kalabox",
+  "sysProviderRoot": "/Users/mpirog/.kalabox/.provider",
+  "version": "0.10.4"
 }
 ```
