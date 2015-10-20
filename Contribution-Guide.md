@@ -31,9 +31,9 @@ kbox
 
 ## Branching and development strategy
 
-`master` is the development branch. *This means that the latest code in `master` should be considered unstable and not suitable for day to day and/or "production" usage.* 
+`v0.10` is the current development branch. *This means that the latest code in `v0.10` should be considered unstable and not suitable for day to day and/or "production" usage.* 
 
-When a new minor or major version (aka 0.X.0 or X.0.0) is released a new branch will be created for that release and that branch will be considered the current, recommended and stable release. Subsequently, that branch will only take bug fixes and `master` will take both bug fixes and new features. Bug fixes should be rolled against master first if applicable and then backported to the stable release if needed/decided upon.
+Tagged releases should be considered "stable". 
 
 ## Setting devMode on
 
@@ -49,7 +49,7 @@ To turn devMode on you can either set `KALABOX_DEV=true` in your environment or 
 
 ## Working on issues
 
-Kalabox issues for all projects should be reported over at https://github.com/kalabox/kalabox-issues/issues. Feature development happens in the `master` branch. Bug fixes for current or previous versions generally happen in master first and are then backported to the current or previous version as required. 
+Kalabox issues for all projects should be reported over at https://github.com/kalabox/kalabox-issues/issues. 
 
 We follow a [githubflow-ish model](https://guides.github.com/introduction/flow/). You might need to create a fork of the project first.
 
@@ -61,20 +61,10 @@ If you are on `master` and are rolling a new minor or major release you will wan
 
 Example for rolling a new minor version
 ```
-git checkout master
-git checkout -b v0.10 # Branches must be of the form vX.Y
-git tag v0.10.0
-git push origin v0.10 --tags
-```
-
-If you are already on a versioned branch (aka `v0.9` or `v0.11`) all you need to do is create a tag of the form (0.X.Y) where X is the same number as the branch you are on. If you create a tag not of this form a new release will not be rolled and packages will not be generated. This can be useful for tagging new mid-release docker images.
-
-Example for rolling a new patch version
-```
 git checkout v0.10 # Branches must be of the form vX.Y
-git tag v0.10.4
+git pull origin v0.10
+git commit -m "NEW RELEASE" --allow-empty
+git tag v0.10.6
 git push origin v0.10 --tags
 ```
-
-When you are done make sure you create a new release in github detailing the changes and/or issues resolved in this release. 
 
