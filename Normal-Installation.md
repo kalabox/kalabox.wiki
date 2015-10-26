@@ -20,7 +20,7 @@ kbox-debian-amd64-v0.10.4-alpha4 -> kbox
 
 #### OSX/Debian
 
-Generally `/usr/local/bin` will be where you want to move the binary however you van also open up a terminal and run `env`. Any directory listed in `PATH` will be suitable
+Generally `/usr/local/bin` will be where you want to move the binary however you can also open up a terminal and run `env`. Any directory listed in `PATH` will be suitable
 
 ```bash
 env | grep PATH
