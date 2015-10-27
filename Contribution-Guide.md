@@ -49,7 +49,7 @@ To turn devMode on you can either set `KALABOX_DEV=true` in your environment or 
 
 ## Working on issues
 
-Kalabox issues for all projects should be reported over at https://github.com/kalabox/kalabox-issues/issues. 
+Kalabox issues for all projects should be reported over at https://github.com/kalabox/kalabox/issues. 
 
 We follow a [githubflow-ish model](https://guides.github.com/introduction/flow/). You might need to create a fork of the project first.
 
