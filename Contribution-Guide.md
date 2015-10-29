@@ -1,5 +1,17 @@
 This guide is for people interested in **contributing code** to Kalabox. If you want to help test Kalabox, please refer to the [Circle of Trust Testing Guide](https://github.com/kalabox/kalabox/wiki/Circle-of-Trust-Testing-Guide) for more info and **DO NOT USE THIS GUIDE**.
 
+## Setting devMode on
+
+You will likely want to turn devMode on (IMPORTANT: do this before doing anything else). This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. It will also provide some additional helper commands so you can easily see logs or terminal into running containers.
+
+To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
+
+```json
+{
+"devMode": true
+}
+```
+
 ## Developer Install with NPM
 
 Please make sure that you have installed [nodejs](http://nodejs.org/) first and that it has the [correct permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions). If you get `EACCESS` errors on `npm install` then schedule an appointment with the [Doc](https://github.com/mattgrill/NPM-Doctor).
@@ -34,18 +46,6 @@ kbox
 `v0.10` is the current development branch. *This means that the latest code in `v0.10` should be considered unstable and not suitable for day to day and/or "production" usage.* 
 
 Tagged releases should be considered "stable". 
-
-## Setting devMode on
-
-You will likely want to turn devMode on (IMPORTANT: do this before doing anything else). This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. It will also provide some additional helper commands so you can easily see logs or terminal into running containers.
-
-To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
-
-```json
-{
-"devMode": true
-}
-```
 
 ## Working on issues
 
