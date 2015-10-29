@@ -37,7 +37,7 @@ Tagged releases should be considered "stable".
 
 ## Setting devMode on
 
-You will likely want to turn devMode on. This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. It will also provide some additional helper commands so you can easily see logs or terminal into running containers.
+You will likely want to turn devMode on (IMPORTANT: do this before doing anything else). This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. It will also provide some additional helper commands so you can easily see logs or terminal into running containers.
 
 To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
 
