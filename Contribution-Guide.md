@@ -12,6 +12,24 @@ To turn devMode on you can either set `KALABOX_DEV=true` in your environment or 
 }
 ```
 
+## Developer install requirements
+
+You might want to check you have the following things installed
+
+#### All OS
+
+1. node/npm
+2. git
+
+#### Debian
+
+1. Build Essentials pacakge
+
+#### Windows
+
+1. Visual Studio
+
+
 ## Developer Install with NPM
 
 Please make sure that you have installed [nodejs](http://nodejs.org/) first and that it has the [correct permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions). If you get `EACCESS` errors on `npm install` then schedule an appointment with the [Doc](https://github.com/mattgrill/NPM-Doctor).
@@ -19,23 +37,6 @@ Please make sure that you have installed [nodejs](http://nodejs.org/) first and 
 ```bash
 npm install kalabox -g
 ```
-
-## Developer install requirements
-
-You might want to check you have the following things installed
-
-### All OS
-
-1. node/npm
-2. git
-
-### Debian
-
-1. Build Essentials pacakge
-
-### Windows
-
-1. Visual Studio
 
 ## Developer Install with GIT
 
