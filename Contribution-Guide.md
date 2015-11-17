@@ -21,6 +21,10 @@ You might want to check you have the following things installed before starting.
 1. node/npm
 2. git
 
+### OSX
+
+1. xCode
+
 #### Debian
 
 1. Build Essentials pacakge
