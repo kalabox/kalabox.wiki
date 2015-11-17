@@ -14,7 +14,7 @@ To turn devMode on you can either set `KALABOX_DEV=true` in your environment or 
 
 ## Developer install requirements
 
-You might want to check you have the following things installed
+You might want to check you have the following things installed before starting.
 
 #### All OS
 
