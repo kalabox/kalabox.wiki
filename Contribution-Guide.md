@@ -20,6 +20,23 @@ Please make sure that you have installed [nodejs](http://nodejs.org/) first and 
 npm install kalabox -g
 ```
 
+## Developer install requirements
+
+You might want to check you have the following things installed
+
+### All OS
+
+1. node/npm
+2. git
+
+### Debian
+
+1. Build Essentials pacakge
+
+### Windows
+
+1. Visual Studio
+
 ## Developer Install with GIT
 
 Please make sure that you have installed [nodejs](http://nodejs.org/) first! You also might want to make sure you have git installed especially on Windows.
