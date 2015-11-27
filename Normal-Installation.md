@@ -46,11 +46,11 @@ Then adding `C:\Users\pirog\kalabox` to $PATH.
 On Debian and OSX you need to make the binary executable. Go to where you moved the binary in Step 3. To use Kalabox for the current user only, run
 
 ```bash
-chmod +x kbox
+sudo chmod +x kbox
 ```
 or to make it available for all users on this computer, run
 ```bash
-chmod ug+x kbox
+sudo chmod ug+x kbox
 ```
 
 ### 5. Engage
