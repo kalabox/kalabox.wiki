@@ -16,7 +16,7 @@ kbox-macosx-amd64-v0.10.4-alpha4 -> kbox
 kbox-debian-amd64-v0.10.4-alpha4 -> kbox
 ```
 
-### 3. Moving the binary to a suitable $PATH directory. 
+### 3. Move the binary to a suitable $PATH directory. 
 
 #### OSX/Debian
 
@@ -41,7 +41,7 @@ move C:\path\to\downloads\kbox.exe C:\Users\pirog\kalabox\kbox.exe
 
 Then adding `C:\Users\pirog\kalabox` to $PATH. 
 
-### 4. Debian/OSX Only, Make executable. 
+### 4. Debian/OSX Only, make the binary executable
 
 On Debian and OSX you need to make the binary executable. Go to where you moved the binary in Step 3. To use Kalabox for the current user only, run
 
