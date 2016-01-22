@@ -1,5 +1,12 @@
 Kalabox uses 6 core plugins by default. Without them Kalabox wouldn't do much of anything. These follow the batteries included but swappable principle. You can read more about plugin configuration over at the [configuration doc](https://github.com/kalabox/kalabox/wiki/Configuration)
 
+1. [Core](https://github.com/kalabox/kalabox/wiki/Core-plugins#kalabox-docker-engine-kalabox-engine-docker)
+2. [Docker Engine](https://github.com/kalabox/kalabox/wiki/Core-plugins#kalabox-docker-engine-kalabox-engine-docker)
+3. [Cli](https://github.com/kalabox/kalabox/wiki/Core-plugins#kalabox-cli-kalabox-cli)
+4. [Syncthing](https://github.com/kalabox/kalabox/wiki/Core-plugins#kalabox-syncthing-kalabox-syncthing)
+5. [Services](https://github.com/kalabox/kalabox/wiki/Core-plugins#kalabox-services-kalabox-services)
+6. Pantheon
+
 Here is a brief overview of each plugin, what each does and how you can customize them. If you want to check out their codez, they live over [here](https://github.com/kalabox/kalabox/tree/v0.11/plugins).
 
 ### Kalabox Docker Engine (kalabox-engine-docker)
@@ -206,3 +213,7 @@ pluginconfig:
         default: true
         secure: true
 ```
+
+### Kalabox Pantheon (kalabox-pantheon)
+
+Kalabox Pantheon implements our "create" which enables it to build pantheon apps.  
