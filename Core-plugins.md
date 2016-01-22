@@ -1,1 +1,116 @@
-MOCK
+Kalabox uses 6 core plugins by default. Without them Kalabox wouldn't do much of anything. These follow the batteries included but swappable principle. You can read more about plugin configuration over at the [configuration doc](https://github.com/kalabox/kalabox/wiki/Configuration)
+
+Here is a brief overview of each plugin, what each does and how you can customize them. If you want to check out their codez, they live over [here](https://github.com/kalabox/kalabox/tree/v0.11/plugins).
+
+### Kalabox Docker Engine (kalabox-engine-docker)
+
+This is a special kind of plugin that implements the kalabox engine interface. Theoretically you could create an engine plugin for rkt or lxc, switch out kalabox-engine-docker and have things work the same using a different container backend. For more info on this special plugin check out the [engine docs](https://github.com/kalabox/kalabox/wiki/Container-engine-backend).
+
+### Kalabox Core (kalabox-core)
+
+Kalabox core does a few important things.
+
+1. Defines basic kalabox commands like `start`, `stop` and `version`
+2. Sets up a basic installer workflow that other plugins can tap into.
+
+### Kalabox Cli (kalabox-cli)
+
+Cli is a very simple but powerful module that allows users to easily add in "tooling" commands using a couple of simple config files. 
+
+You can turn on the cli plugin in your app pretty easily by adding the following into your app's `kalabox.yml` plugin config
+
+```yaml
+pluginconfig:
+  cli: 'on'
+```
+
+Once you do this Kalabox will look for two additional configuration files inside your app root directory: `kalabox-cli.yml`, `cli.yml`. The former is a docker-compose file that contains additional "tooling" containers you want to use and the latter contains metadata about how to set up specific "commands" you can run. Here is an example that adds a "git" command to your app. 
+
+#### kalabox-cli.yml
+```yml
+#
+# This contains additional services needed by the cli plugin.
+#
+
+#
+# Basic cli tooling.
+#
+# This is a small alpine linux container that contains some basic and common
+# cli tools like git, rsync and bash.
+#
+# It shares your entire user directory in at /usr. It also the same git config that you have set on your
+# host
+#
+cli:
+  image: kalabox/cli:dev
+  volumes:
+    - $KALABOX_ENGINE_HOME:/user
+  volumes_from:
+    - appserver
+  environment:
+    WEBROOT: /code
+    TERM: xterm-color
+    GIT_SSH_COMMAND: ssh -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no -o IdentityFile=/user/.ssh/id_rsa
+    GIT_AUTHOR_NAME: $GIT_AUTHOR_NAME
+    GIT_AUTHOR_EMAIL: $GIT_AUTHOR_EMAIL
+    GIT_COMMITTER_NAME: $GIT_COMMITTER_NAME
+    GIT_COMMITTER_EMAIL: $GIT_COMMITTER_EMAIL
+  working_dir: /code
+  stdin_open: true
+  tty: true
+```
+
+#### cli.yml
+
+```
+#
+# Cli plugin task definition
+#
+# If the cli plugin is enabled in kalabox.yml then this file will be
+# used used to specify the tooling commands that this app can run.
+#
+# Each object defines a specific task. When a task is implemnented correctly
+# it should show up when you run `kbox` inside of your app. T
+#
+# Tasks can use any of the services in kalabox-compose.yml, kalabox-cli.yml or
+# other compose files you load with your app.
+#
+# Here is a general description of a task object
+#
+# commandname:
+#
+#   service: [service] - The service on which to run the command.
+#
+#   stripfirst: [true|false] - If your commandname key is different from the
+#     entrypoint you might want to strip the commandname aka running `kgit git`
+#     vs `kgit`.
+#
+#   entrypoint: [string|array] - The binary to use. This will default to the
+#     entrypoint of the service.
+#
+#   description: [string] - A human readable description that will show up
+#     on the CLI.
+#
+#   precmdopts: [string] - A string of options to insert between the entrypoint
+#     and the command the user types.
+#
+#   postcmdopts: [string] - A string to append to the user entered command.
+#
+#
+# NOTE: You will want to make sure your services correctly set relevant options
+# such as sharing config files or the working directory.
+#
+
+#
+# Adds a git command to your app.
+#
+
+#
+# This will run relative to the working directory specified above.
+#
+git:
+  service: cli
+  description: Run a git command on your codebase
+```
+
+Now run `kbox` inside your app and you should see `kbox git` as an available command. 
