@@ -1,88 +1,114 @@
-Users can override some global configuration by putting a file called `kalabox.json` in the sysConfRoot (defaults to `~/.kalabox/`). You can also override system-wide or package kalabox with a override `kalabox.json` by putting it into the source directory. 
-
-This is primarily useful for:
+Kalabox uses a `kalabox.yml` file in its source root to determine a bunch of fun things like:
 
 1. Using a vanity domain suffix like `*.bob`
-2. Turning syncthing sharing off
-3. Telling Kalabox to use your [custom backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends) or [apps](https://github.com/kalabox/kalabox/wiki/Creating-custom-apps). 
+2. Which plugins to load
+3. Which plugin contains the engine interface
 4. Using custom external plugins
-5. Changing the default location of various things.
 
-**OVERRIDE WITH CAUTION**
+You can override these values by putting another `kalabox.yml` in `~/.kalabox`. If you are in "devMode" Kalabox will use the `development.yml` in both of these locations. This makes it pretty easy to test out new features and plugins.
 
-Here is an example of the things you can override
+Here is the default `kalabox.yml` we ship with.
 
-```json
-{
-  "appRegistry": "/Users/mpirog/.kalabox/appRegistry.json",
-  "apps": [
-    "kalabox-app-pantheon@0.10.6"
-  ],
-  "appsRoot": "/Users/mpirog/kalabox/apps",
-  "codeDir": "code",
-  "configSources": [
-    "/Users/mpirog/.kalabox/kalabox.json",
-    "DEFAULT_GLOBAL_CONFIG",
-    "ENV_CONFIG"
-  ],
-  "devMode": true,
-  "domain": "kbox",
-  "downloadsRoot": "/Users/mpirog/.kalabox/downloads",
-  "engine": "kalabox-engine-docker@0.10.5",
-  "engineRepo": "kalabox",
-  "globalPluginRoot": "/Users/mpirog/kalabox/plugins",
-  "globalPlugins": [
-    "kalabox-core",
-    "kalabox-dev",
-    "kalabox-syncthing",
-    "kalabox-app-pantheon"
-  ],
-  "home": "/Users/mpirog",
-  "isBinary": false,
-  "kalaboxRoot": "/Users/mpirog/kalabox",
-  "kboxRoot": "/Users/mpirog/kalabox",
-  "logLevel": "debug",
-  "logLevelConsole": "info",
-  "logRoot": "/Users/mpirog/.kalabox/logs",
-  "needsUpdates": false,
-  "os": {
-    "type": "Darwin",
-    "platform": "darwin",
-    "release": "15.0.0",
-    "arch": "x64"
-  },
-  "profile": "standard",
-  "provisioned": false,
-  "services": "kalabox-services-kalabox@0.10.4",
-  "shareIgnores": [
-    "*.7z",
-    "*.bz2",
-    "*.dmg",
-    "*.gz",
-    "*.iso",
-    "*.jar",
-    "*.rar",
-    "*.tar",
-    "*.tgz",
-    "*.un~",
-    "*.zip",
-    ".*.swp",
-    ".*DS_Store",
-    ".DS_Store*",
-    "._*",
-    ".sass-cache",
-    "Icon",
-    "Thumbs.db",
-    "ehthumbs.db"
-  ],
-  "sharing": true,
-  "srcRoot": "/Users/mpirog/Desktop/work/kalabox",
-  "stats": {
-    "report": true,
-    "url": "http://stats.kalabox.biz"
-  },
-  "sysConfRoot": "/Users/mpirog/.kalabox",
-  "sysProviderRoot": "/Users/mpirog/.kalabox/.provider",
-  "version": "0.10.4"
-}
+```yml
+#
+# Core Kalabox configuration file
+#
+# This file specifies the core configuration options for Kalabox. If you
+# wanted to fork Kalabox and use your own config this is the file you
+# would want to change
+#
+# Alternatively you can also drop a kalabox.yml file in ~/.kalabox to
+# override the settings found here
+#
+# This file only works in "normal" mode. Please see the development.yml
+# For "devMode" specific configuration.
+#
+# There are other options beyond what are listed in this file that can be
+# overriden although they are currently not officially supported.
+#
+# Do a `kbox config` to get a sense of what they are. This also should apply
+# for kalabox.yml app configurations.
+#
+
+#
+# Development Mode
+#
+# Generally you are not going to want to change this
+#
+#   Options: [true|false]
+#
+# devmode: false
+
+#
+# Domain
+#
+# You can change the domain suffix used by default. The support level of
+# this setting is currently unknown.
+#
+# domain: kbox
+
+#
+# Global Plugins
+#
+# These are plugins that Kalabox should load by default. Plugins can live
+# in the following directories:
+#
+#   Inside of Kalabox source/binary
+#
+#     1. ./node_modules/*
+#     2. ./plugins
+#
+#   In the global plugin directory
+#
+#     1. ~/.kalabox/plugins
+#
+# Drop a plugin in one of these locations and then add it to the plugins array
+# below. Example:
+#
+#   globalPlugins:
+#     - kalabox-core
+#     - kalabox-cli
+#     - kalabox-services-kalabox
+#     - kalabox-syncthing
+#     - kalabox-pantheon
+#     - my-wicked-awesome-plugin
+#
+globalPlugins:
+  - kalabox-core
+  - kalabox-cli
+  - kalabox-services-kalabox
+  - kalabox-syncthing
+  - kalabox-pantheon
+
+#
+# Console log level
+#
+# Determines the verbosity with which messages are printed to the screen
+#
+#   Options: [debug|info|none]
+#
+logLevelConsole: info
+
+#
+# Log level
+#
+# Determines the verbosity with which messages are added to the log
+#
+#   Options: [debug|info|none]
+#
+# logLevel: debug
+
+#
+# Engine
+#
+# The engine is a special kind of plugin that implements the Kalabox container
+# interface.
+#
+#   Options: [plugin-name]
+#
+# You generally are not going to want to change this unless you've got a
+# good replacement
+#
+engine: kalabox-engine-docker
+
 ```
