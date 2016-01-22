@@ -140,9 +140,9 @@ pluginconfig:
 
 ```yml
 #
-# Kalabox Pantheon compose file
+# Kalabox compose file
 #
-# This contains the core service definitions for Pantheon-on-Kalabox. This
+# This contains a basic LEMP stack. This
 # is a docker-compose file so please check out the compose file documentation
 # over at https://docs.docker.com/compose/compose-file/.
 #
@@ -170,13 +170,19 @@ appserver:
   hostname: $KALABOX_APP_HOSTNAME
   ports:
     - "80"
-  volumes:
-    - $KALABOX_APP_ROOT_BIND:/src:rw
   links:
     - db:database
 db:
   image: kalabox/mariadb:$KALABOX_IMG_VERSION
-  volumes:
-    - $KALABOX_APP_ROOT_BIND:/src:rw
+
 ```
 
+Go into the app directory and run `kbox start`. Magic will happen and then you should be able to access your site at `appname.kbox` and there will be a "code" directory in your app where you can `git clone` your codebase.
+
+## Advanced app creation 
+
+Here are some resources to help with advanced custom app creation.
+
+1. [Plugin guide](https://github.com/kalabox/kalabox/wiki/Plugin-System)
+2. [Pantheon app](https://github.com/kalabox/kalabox-app-pantheon)
+3. [Core plugins](https://github.com/kalabox/kalabox/wiki/Core-plugins)
