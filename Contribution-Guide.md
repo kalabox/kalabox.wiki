@@ -1,50 +1,21 @@
 This guide is for people interested in **contributing code** to Kalabox. If you want to help test Kalabox, please refer to the [Circle of Trust Testing Guide](https://github.com/kalabox/kalabox/wiki/Circle-of-Trust-Testing-Guide) for more info and **DO NOT USE THIS GUIDE**.
 
-## Setting devMode on
 
-You will likely want to turn devMode on (IMPORTANT: do this before doing anything else). This will make sure you are pulling all the latest code and containers from all relevant kalabox projects. It will also provide some additional helper commands so you can easily see logs or terminal into running containers.
+## Quick start
 
-To turn devMode on you can either set `KALABOX_DEV=true` in your environment or add the following to your `~/.kalabox/kalabox.json` file.
+1. [Turn on dev mode](https://github.com/kalabox/kalabox/wiki/Turning-on-Dev-Mode)
 
-```json
-{
-"devMode": true
-}
-```
+2. Install needed dependencies
 
-## Developer install requirements
+  Generally you just need:
 
-You might want to check you have the following things installed before starting.
+  1. [Node LTS 4.2](https://nodejs.org/en/download/)
+  2. [JXCore 3.x](http://jxcore.com/downloads/)
+  3. git
 
-#### All OS
+  Check out our scripts over here https://github.com/kalabox/kalabox-ted/tree/master/scripts/build if you want   additional clarity
 
-1. node/npm
-2. git
-
-### OSX
-
-1. xCode
-
-#### Debian
-
-1. Build Essentials pacakge
-
-#### Windows
-
-1. Visual Studio
-
-
-## Developer Install with NPM
-
-Please make sure that you have installed [nodejs](http://nodejs.org/) first and that it has the [correct permissions](https://docs.npmjs.com/getting-started/fixing-npm-permissions). If you get `EACCESS` errors on `npm install` then schedule an appointment with the [Doc](https://github.com/mattgrill/NPM-Doctor).
-
-```bash
-npm install kalabox -g
-```
-
-## Developer Install with GIT
-
-Please make sure that you have installed [nodejs](http://nodejs.org/) first! You also might want to make sure you have git installed especially on Windows.
+3. Install Kalabox with GIT
 
 ```bash
 # Get the code.
@@ -65,7 +36,7 @@ kbox
 
 ## Branching and development strategy
 
-`v0.10` is the current development branch. *This means that the latest code in `v0.10` should be considered unstable and not suitable for day to day and/or "production" usage.* 
+`v0.11` is the current development branch. *This means that the latest code in `v0.11` should be considered unstable and not suitable for day to day and/or "production" usage.* 
 
 Tagged releases should be considered "stable". 
 
@@ -76,10 +47,6 @@ Kalabox issues for all projects should be reported over at https://github.com/ka
 We follow a [githubflow-ish model](https://guides.github.com/introduction/flow/). You might need to create a fork of the project first.
 
 ## Rolling a new release
-
-Rolling a new release is as easy as creating a new tag for the correct release branch. Travis CI will automatically generate some packages for you and generate api docs and coverage reports. 
-
-If you are on `master` and are rolling a new minor or major release you will want to first create a branch for the new minor/major version. If you are already on a versioned branch skip below the code example
 
 Example for rolling a new minor version
 ```
