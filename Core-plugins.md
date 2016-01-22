@@ -62,7 +62,7 @@ cli:
 
 #### cli.yml
 
-```
+```yml
 #
 # Cli plugin task definition
 #
@@ -114,3 +114,60 @@ git:
 ```
 
 Now run `kbox` inside your app and you should see `kbox git` as an available command. 
+
+### Kalabox Syncthing (kalabox-syncthing)
+
+The syncthing plugin sets up code sharing between your host machine and a container so that you can edit the code that is being run. This is pretty straightforward by adding some config to your apps' kalabox.yml file.
+
+```yml
+pluginconfig:
+  #
+  # sharing plugin config.
+  #
+  # The sharing plugin shares your apps code between the Kalabox VM and
+  # your host. Generally you are going to want this on.
+  #
+  # Options:
+  #
+  #   share: [service:directory] - Tells Kalabox what service and directory
+  #     to share. Generally you will want this to be your webroot
+  #
+  #   codeDir: [path relative to appRoot] - If you want your code to live on
+  #     your host in a different directory than 'code' you can specify that here
+  #
+  #   ignore: [array of paths] - These are paths that sharing will ignore.
+  #     Generally you will not want to share massive amounts of static assets.
+  #
+  syncthing:
+    share: data:/code
+    ignore:
+      - "sites/default/files"
+      - "files"
+      - "wp-content/uploads"
+      - "!*modules*"
+```
+
+Sharing will be set up when you start your app so if you set it on an already started app you might need to restart. Here are a few helpful sycnthing pointers
+
+#### What is the current status of my sync?
+
+You can check on the current status of your sync by loading up the syncthing GUI. Generally files move over fairly quickly during development but if you are doing an initial `kbox git clone` or `kbox rsync` it can take a bit depending on the size of your import. 
+
+Navigate to either your local syncthing GUI or the one inside Kalabox by going to one or both of the following locations in your browser
+
+```
+127.0.0.1:60008 # Local
+10.13.37.100:60008 # Kalabox
+```
+
+You should see blue text on a device or folder indicating that a sync is in progress. You will also see the percentage complete. As an FYI having the GUI open does slow down syncthing performance so after you check your sync you might want to close it down and check back later.
+
+Once you see all green text you should be good to go!
+
+#### My sync seems to be stuck, how do i unstuck it?
+
+If you have altered a file and it doesn't seem to be showing up in your app or site you should first check the status of your sync by reading "What is the current status of my sync?". 
+
+If you see any errors or warnings your best resolution is to restart syncthing on both ends. You can do this by clicking on the little gear icon on the top right of the GUI. If you see a file queued up for sync that doesn't appear to be syncing it might be best to restart in this case as well.
+
+You also might want to make sure your app doesn't use a cache like varnish which will serve static HTML pages instead of your new code. 
