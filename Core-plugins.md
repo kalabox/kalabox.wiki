@@ -171,3 +171,38 @@ If you have altered a file and it doesn't seem to be showing up in your app or s
 If you see any errors or warnings your best resolution is to restart syncthing on both ends. You can do this by clicking on the little gear icon on the top right of the GUI. If you see a file queued up for sync that doesn't appear to be syncing it might be best to restart in this case as well.
 
 You also might want to make sure your app doesn't use a cache like varnish which will serve static HTML pages instead of your new code. 
+
+### Kalabox Services (kalabox-services)
+
+Kalabox services spins up a proxy and dns service so that you can get nice human readable names for your services. You can add entries to the proxy in your apps kalabox.yml file thusly:
+
+```yml
+pluginconfig:
+
+  #
+  # services plugin config.
+  #
+  # The services plugin provides domain resolution and proxying for specific
+  # services. This will use the global config "domain" key as the DNS suffix.
+  # By default this is 'kbox'.
+  #
+  # Options:
+  #   Objects keyed by service name containing a list of proxy objects.
+  #
+  #   Proxy Object:
+  #     - port: [port/protocal] - The exposed service port and protocol
+  #     - hostname: [string] - the hostname in HOSTNAME.appname.domain
+  #     - default: [true|false] - will use appname.domain as the hostname
+  #     - secure: [true|false] - http vs https.
+  #
+  services:
+    appserver:
+      - port: 8888/tcp
+        hostname: appserver
+    edge:
+      - port: 80/tcp
+        default: true
+      - port: 443/tcp
+        default: true
+        secure: true
+```
