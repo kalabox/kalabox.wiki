@@ -4,7 +4,7 @@ Kalabox is a free, integrated workflow solution for PHP, node, ruby and basicall
 
 ### Use Your Tools, Faster
 
-We're re-building with Docker and other container engines so devs who have custom virtual environments can easily adapt their stacks to Kalabox and everyone can enjoy the blazing-fast performance, configurability and portability of containers. Plus easily write custom plugins to add in additional tooling like grunt or drush or to specify deployment targets like Pantheon, github or jenkins.
+Kalabox uses Docker (and can be extended to use other container engines) so devs with custom virtual environments can easily adapt their stacks to Kalabox and everyone can enjoy the blazing-fast performance, configurability, and portability of containers. A plugin system makes it easy to add additional tooling like grunt or drush and specify deployment targets like Pantheon, Github or Jenkins.
 
 ### Windows/Linux/OSX Compatible
 
