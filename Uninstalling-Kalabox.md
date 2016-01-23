@@ -1,4 +1,6 @@
-If you have installed a pre-0.10.0 version of Kalabox you might want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox **is always optional** for these scripts.
+If you have installed a pre-0.11.0 version of Kalabox you DEFINITELY want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox **is always optional** for these scripts. **If you do not uninstall correctly there is a near 100% probability that your new Kalabox will not install with success. Please follow both the uninstall script and double check sections below.
+
+### Running the uninstall script
 
 **If you installed one of the binaries you will want to visit the [releases page](https://github.com/kalabox/kalabox/releases) to grab the appropriate script.**
 
@@ -47,3 +49,13 @@ WHAT YOU WANT TO DO?
 ```
 
 Choose option 1. You will be given another option later on in the uninstaller to uninstall VirtualBox (on Windows you will need to uninstall VB manually using Control Panel). **This step is 100% optional.**
+
+### Additional double checking for people who like to be very good... and thorough 
+
+1. If you did not uninstall virtualbox, open up virtualbox and make sure there is no Kalabox2 VM. Delete if there is
+2. Also in virtualbox make sure you have no host only adapters set to 10.13.37.1
+3. Make sure to delete everything inside of ~/.kalabox
+4. Make sure to delete ~/.docker/machine/machines/Kalabox2
+
+If you do these things your chance of install success is going to be fairly high.
+
