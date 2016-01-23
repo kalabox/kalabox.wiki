@@ -10,3 +10,5 @@ You an also destroy (or run other app commands) from outside of your app directo
 ```
 $ kbox APPNAME destroy
 ```
+
+**NOTE** Your apps code will still be around after you run a destroy. 
