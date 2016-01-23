@@ -1,4 +1,4 @@
-If you have installed a pre-0.11.0 version of Kalabox you DEFINITELY want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox **is always optional** for these scripts. **If you do not uninstall correctly there is a near 100% probability that your new Kalabox will not install with success. Please follow both the uninstall script and double check sections below.
+If you have installed a pre-0.11.0 version of Kalabox you DEFINITELY want to start by uninstalling to clean up the cruft from a previous install. Eventually there will be a `kbox destroy-everything` command but for now we have some nice scripts you can run that will do most of the heavy lifting. Uninstalling VirtualBox **is always optional** for these scripts. **If you do not uninstall correctly there is a near 100% probability that your new Kalabox will not install with success. Please follow both the uninstall script and double check sections below.**
 
 ### Running the uninstall script
 
