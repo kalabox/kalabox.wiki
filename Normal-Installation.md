@@ -1,10 +1,10 @@
-If you are not completely sure what to do with your shiny new `kbox` binary here are some good pro tips to get started.
+If you are not completely sure what to do with your shiny new `kbox` binary, here are some good pro tips to get started.
 
 ### 1. Download the correct binary
 
 You will want to [go here](https://github.com/kalabox/kalabox/releases) and grab the latest binary for your operating system. 
 
-**NOTE:** At this time we only *officially* support OSX 10.10+, Debian 7/Ubuntu 14.04+, and Windows 7. We are adding support for other platforms but for now YMMV if you try to run Kalabox on another system.
+**NOTE:** At this time we only *officially* support OSX 10.10+, Debian 7/Ubuntu 14.04+, and Windows 7+. We are adding support for other platforms but for now YMMV if you try to run Kalabox on another system.
 
 ### 2. Rename the binary
 
