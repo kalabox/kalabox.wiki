@@ -1,48 +1,33 @@
+Kalabox also comes with a plugin system which allows for users to add additional contrib functionality from npm or to write their own global or app specific plugins. Kalabox drinks its own plugin system to implement basically everything so you can check out the plugins folder for some examples. With plugins you can do these kinds of things AND SO MUCH MORE!!!
 
-## Plugins
+1. Hook into the event runtime to change config or do additional things
+2. Add additional commands to kalabox
+3. Install additional dependencies
+4. Integrate with hosting providers
+5. Pull down random cat gifs
 
-Kalabox also comes with a plugin system which allows for users to add additional contrib functionality from npm or to write their own global or app specific plugins. Kalabox drinks its own plugin system to implement the CLI so you can check out the plugin folder for some examples.
+While there is no programmatic distinction between plugins, there are two special kinds of plugins that exit.
 
-While there is no programmatic distinction between plugins, you can generally group plugins into one of four categories. 
+#### Engines backends
 
-#### Pluggable backends
-
-[Custom backends](https://github.com/kalabox/kalabox/wiki/Pluggable-Backends) to power the Kalabox container engine and core support services.
+These power the Kalabox container engine and implement its engine interface.
 
 #### Apps
 
-These are start states for specific kinds of apps such as [Drupal](https://github.com/kalabox/kalabox-app-drupal) or [Backdrop](https://github.com/kalabox/kalabox-app-backdrop). 
+These are start states for specific kinds of apps such as [Pantheon](https://github.com/kalabox/kalabox-app-pantheon)
 
-Eventually these could also be things like
+You could make start states for the following things
 
-* Pantheon 
 * Kalamuna
 * Laravel
 * Ruby
 * FrontPage 97
 
-#### Tooling
-
-Good examples of this would plugins to add things like [Drush](https://github.com/kalabox/kalabox-plugin-drush), [Git](https://github.com/kalabox/kalabox-plugin-git) or Grunt to your app. 
-
-#### Push/Pull Integrations
-
-This would be integration with deployment targets or places you can pull sites from ie Pantheon, Azure, github, jenkins, etc. More generally: plugins that let you get your apps/sites from somewhere and plugins that let you deploy your sites/apps other places.
-
-### Kalabox object
+### The Kalabox object
 
 The kbox object is the meat of any Kalabox plugin.
 
 Here are some of the fun things you can use in your plugins and some basic examples. Each plugin has access to the [kbox object](http://api.kalabox.me/) which can allow you do stuff like this
-
-1. Create new kbox commands (called tasks) and add additional functionality.
-2. Hook into the event system and modify the runtime
-3. Use the Kalabox engine to start/stop/create/destroy/inspect/etc containers.
-4. Add steps to `kbox provision`
-5. Manipulate your apps 
-6. Add update steps to `kbox update`
-7. Spin up new kinds of apps with `kbox create`
-8. Integrate with new push/pull targets.
 
 ### Anatomy of a plugin
 
@@ -123,47 +108,42 @@ events.emit('pre-stop-component', component, callback);
 events.emit('post-stop-component', component, callback);
 ```
 
-And a great events example that prints a Gilbert and Sullivan lyric to console after every database container is started.
+And a great events example that prints a Gilbert and Sullivan lyric to console after every app is started.
 
 ```js
 'use strict';
 
 module.exports = function(kbox) {
 
-  kbox.core.events.on('post-start-component', function(component) {
-    if (component.key === 'db') {
-      console.log('A BRITISH TAR IS A SOARING SOUL!')
-    }
+  kbox.core.events.on('post-app-start', function(app) {
+    onsole.log('A BRITISH TAR IS A SOARING SOUL!')
   });
 
 }
 ```
 
-#### Provision steps
+#### Install steps
 
-You can add steps to the provisioner pretty easily as well. This is how we install the core services during provision
+You can add steps to the install pretty easily as well. This is how we install some services during install
 
 ```js
 module.exports = function(kbox) {
 
-  var provisioned = kbox.core.deps.lookup('globalConfig').provisioned;
+  /*
+   * Submit core images for install
+   */
+  if (util.needsImages()) {
+    kbox.install.registerStep(function(step) {
+      step.name = 'services-kalabox-install';
+      step.subscribes = ['core-image-build'];
+      step.description = 'Adding services images to build list...';
+      step.all = function(state) {
+        state.images.push(serviceImages);
+      };
 
-  var engineDep = (provisioned) ? 'engine-docker-prepared' : 'engine-up';
-  kbox.install.registerStep(function(step) {
-    step.name = 'services-kalabox-install';
-    step.deps = [engineDep];
-    step.description = 'Installing images for services...';
-    step.all = function(state, done) {
-      kbox.services.install(function(err) {
-        if (err) {
-          state.status = false;
-          done(err);
-        } else {
-          done();
-        }
-      });
-    };
-  });
+    });
+  }
+
 }
 ```
 
@@ -219,17 +199,3 @@ module.exports = function(kbox) {
 };
 
 ```
-
-#### IRL code examples
-
-1. [Kalabox Docker Engine](https://github.com/kalabox/kalabox-engine-docker)
-2. [Kalabox Core](https://github.com/kalabox/kalabox/tree/master/plugins)
-3. [Kalabox Syncthing](https://github.com/kalabox/kalabox/tree/master/plugins)
-4. [Kalabox Services](https://github.com/kalabox/kalabox-services-kalabox)
-5. [Kalabox Drush](https://github.com/kalabox/kalabox-plugin-drush)
-6. [Kalabox DB Env](https://github.com/kalabox/kalabox-plugin-dbenv)
-7. [Kalabox Git](https://github.com/kalabox/kalabox-plugin-git)
-8. [Kalabox Rysnc](https://github.com/kalabox/kalabox-plugin-rsync)
-9. [Kalabox PHP](https://github.com/kalabox/kalabox-plugin-php)
-10. [Kalabox Drupal App](https://github.com/kalabox/kalabox-app-drupal)
-11. [Kalabox Backdrop App](https://github.com/kalabox/kalabox-app-backdrop)
