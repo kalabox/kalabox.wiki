@@ -8,7 +8,7 @@ Kalabox uses Docker so you can easily run your infrastructure with Kalabox and e
 
 ### Windows/Linux/OSX Compatible
 
-Same great tools on all the OS; see our [releases](https://github.com/kalabox/kalabox/releases) to download the correct version for your system.
+Same great tools on OSX 10.10+, Debian 7/Ubuntu 14.04+, and Windows 7+. See our [releases](https://github.com/kalabox/kalabox/releases) to download the correct version for your system.
 
 ### More Hosting Solutions
 
