@@ -5,7 +5,7 @@ Kalabox uses a `kalabox.yml` file in its source root to determine a bunch of fun
 3. Which plugin contains the engine interface
 4. Using custom external plugins
 
-You can override these values by putting another `kalabox.yml` in `~/.kalabox`. If you are in "devMode" Kalabox will use the `development.yml` in both of these locations. This makes it pretty easy to test out new features and plugins.
+You can override these values by putting another `kalabox.yml` in `~/.kalabox`. If you are in "[devMode](https://github.com/kalabox/kalabox/wiki/Turning-on-Dev-Mode)" Kalabox will use the `development.yml` in both of these locations. This makes it pretty easy to test out new features and plugins.
 
 Here is the default `kalabox.yml` we ship with.
 
