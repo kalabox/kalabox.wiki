@@ -116,7 +116,7 @@ And a great events example that prints a Gilbert and Sullivan lyric to console a
 module.exports = function(kbox) {
 
   kbox.core.events.on('post-app-start', function(app) {
-    onsole.log('A BRITISH TAR IS A SOARING SOUL!')
+    console.log('A BRITISH TAR IS A SOARING SOUL!')
   });
 
 }
