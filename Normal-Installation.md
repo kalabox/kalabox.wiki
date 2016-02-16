@@ -61,11 +61,11 @@ Open up a terminal or command prompt and run `kbox`. You should see something li
 Usage: kbox <command> [-- <options>]
 
 Global commands that can be run from anywhere
-  apps             Display list of apps.
   config           Display the kbox configuration.
-  containers       Display list of all installed kbox containers.
   create       
       pantheon     Creates a Pantheon app.
+  env              Print Kalabox environmental vars.
+  list             Display list of apps.
   update           Run this after you update your Kalabox code.
   version          Display the kbox version.
 
