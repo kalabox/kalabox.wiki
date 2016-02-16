@@ -9,7 +9,8 @@ You can override these values by putting another `kalabox.yml` in `~/.kalabox`. 
 
 Here is the default `kalabox.yml` we ship with.
 
-```yml#
+```yml
+#
 # Core Kalabox configuration file
 #
 # This file specifies the core configuration options for Kalabox. If you
