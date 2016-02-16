@@ -3,9 +3,7 @@ This guide is for people interested in **contributing code** to Kalabox. If you 
 
 ## Quick start
 
-1. [Turn on dev mode](https://github.com/kalabox/kalabox/wiki/Turning-on-Dev-Mode)
-
-2. Install needed dependencies
+1. Install needed dependencies
 
   Generally you just need:
 
@@ -15,7 +13,7 @@ This guide is for people interested in **contributing code** to Kalabox. If you 
 
   Check out our scripts over here https://github.com/kalabox/kalabox-ted/tree/master/scripts/build if you want   additional clarity
 
-3. Install Kalabox with GIT
+2. Install Kalabox with GIT
 
 ```bash
 # Get the code.
