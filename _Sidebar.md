@@ -6,7 +6,6 @@
   * [Removing an App](https://github.com/kalabox/kalabox/wiki/Removing-an-app)
   * [Creating backups using drush](https://github.com/kalabox/kalabox/wiki/Creating-backups-using-drush-within-Kalabox)
 * Customizing Kalabox
-  * [Dev Mode](https://github.com/kalabox/kalabox/wiki/Turning-on-Dev-Mode)
   * [Configuration](https://github.com/kalabox/kalabox/wiki/Configuration)
   * [Creating Custom Apps](https://github.com/kalabox/kalabox/wiki/Creating-custom-apps)
 * [Contribution Guide](https://github.com/kalabox/kalabox/wiki/Contribution-Guide)
