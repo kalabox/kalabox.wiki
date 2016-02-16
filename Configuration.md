@@ -5,12 +5,11 @@ Kalabox uses a `kalabox.yml` file in its source root to determine a bunch of fun
 3. Which plugin contains the engine interface
 4. Using custom external plugins
 
-You can override these values by putting another `kalabox.yml` in `~/.kalabox`. If you are in "[devMode](https://github.com/kalabox/kalabox/wiki/Turning-on-Dev-Mode)" Kalabox will use the `development.yml` in both of these locations. This makes it pretty easy to test out new features and plugins.
+You can override these values by putting another `kalabox.yml` in `~/.kalabox`. This makes it pretty easy to test out new features and plugins.
 
 Here is the default `kalabox.yml` we ship with.
 
-```yml
-#
+```yml#
 # Core Kalabox configuration file
 #
 # This file specifies the core configuration options for Kalabox. If you
@@ -20,24 +19,12 @@ Here is the default `kalabox.yml` we ship with.
 # Alternatively you can also drop a kalabox.yml file in ~/.kalabox to
 # override the settings found here
 #
-# This file only works in "normal" mode. Please see the development.yml
-# For "devMode" specific configuration.
-#
 # There are other options beyond what are listed in this file that can be
 # overriden although they are currently not officially supported.
 #
 # Do a `kbox config` to get a sense of what they are. This also should apply
 # for kalabox.yml app configurations.
 #
-
-#
-# Development Mode
-#
-# Generally you are not going to want to change this
-#
-#   Options: [true|false]
-#
-# devmode: false
 
 #
 # Domain
