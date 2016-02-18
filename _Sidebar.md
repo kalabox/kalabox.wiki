@@ -14,3 +14,4 @@
   * [Container Engine Backend](https://github.com/kalabox/kalabox/wiki/Container-engine-backend)
   * [Binary Compilation](https://github.com/kalabox/kalabox/wiki/Compiling-into-a-binary)
   * [VM-Based Browser Testing](https://github.com/kalabox/kalabox/wiki/VM-Based-Local-Browser-Testing-(Windows-7-IE9))
+  * [GUI Contributions](https://github.com/kalabox/kalabox/wiki/Contributing-to-the-GUI)
