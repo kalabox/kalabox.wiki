@@ -47,7 +47,8 @@ We follow a [githubflow-ish model](https://guides.github.com/introduction/flow/)
 ## Rolling a new release
 
 Example for rolling a new version
-```
+
+```bash
 # Increment the patch version, apply a tag and push to github
 grunt release
 
