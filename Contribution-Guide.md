@@ -50,9 +50,12 @@ Example for rolling a new version
 
 ```bash
 # Increment the patch version, apply a tag and push to github
+grunt prerelease
+
+# Increment the patch version, apply a tag and push to github
 grunt release
 
 # Increment the minor version, apply a tag and push to github
-grunt big-release
+grunt bigrelease
 ```
 
