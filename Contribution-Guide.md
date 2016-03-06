@@ -46,12 +46,12 @@ We follow a [githubflow-ish model](https://guides.github.com/introduction/flow/)
 
 ## Rolling a new release
 
-Example for rolling a new minor version
+Example for rolling a new version
 ```
-git checkout v0.10 # Branches must be of the form vX.Y
-git pull origin v0.10
-git commit -m "NEW RELEASE" --allow-empty
-git tag v0.10.6
-git push origin v0.10 --tags
+# Increment the patch version, apply a tag and push to github
+grunt release
+
+# Increment the minor version, apply a tag and push to github
+grunt big-release
 ```
 
