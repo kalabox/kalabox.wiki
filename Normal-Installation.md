@@ -1,3 +1,5 @@
+**These instructions apply to the KALABOX CLI ONLY** Those interested in the Kalabox GUI should visit http://www.kalabox.io.
+
 If you are not completely sure what to do with your shiny new `kbox` binary, here are some good pro tips to get started.
 
 ### 1. Download the correct binary
